@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Noka — Ellie Talbot</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/ticketing-case-study.css">
+<link rel="stylesheet" href="css/noka-case-study.css">
+</head>
+<body>
+
+  <div class="nav-wrap">
+    <div class="nav-glow"></div>
+    <nav>
+      <a class="logo" href="index.html">ellie</a>
+      <ul class="nav-links">
+        <li><a href="projects.html" class="active">Projects</a></li>
+        <li><a href="about.html">About Me</a></li>
+      </ul>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+      <a class="say-hi" href="resume.pdf" target="_blank" rel="noopener">Resume</a>
+    </nav>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="projects.html" class="active">Projects</a>
+      <a href="about.html">About Me</a>
+    </div>
+  </div>
+
+  <!-- ================= HERO ================= -->
+  <header class="cs-hero nk-hero">
+    <div class="nk-hero-bg" aria-hidden="true">
+      <video class="nk-hero-video" src="images/noka-hero-broll.mp4" poster="images/noka-hero-broll-poster.jpg" autoplay loop muted playsinline preload="auto"></video>
+      <div class="nk-hero-shade"></div>
+    </div>
+    <div class="cs-wrap">
+      <a class="cs-back" href="projects.html">&larr; Back to Projects</a>
+      <p class="cs-eyebrow">UX Design Case Study</p>
+      <h1 class="cs-title src-deck">Noka</h1>
+      <p class="cs-sub">Noka is a camping gear app and website for experienced adventurers. I designed it with the goal to help people find quality gear they trust, fast, so they can get back outside.</p>
+
+      <div class="cs-meta-row nk-meta-row">
+        <div class="cs-meta-card">
+          <span class="cs-meta-label">Role</span>
+          <div class="cs-meta-value src-deck">Lead UX Designer &amp; Researcher</div>
+        </div>
+        <div class="cs-meta-card">
+          <span class="cs-meta-label">Responsibilities</span>
+          <div class="cs-meta-value src-deck">Research, Prototyping, Design</div>
+        </div>
+        <div class="cs-meta-card">
+          <span class="cs-meta-label">Platform</span>
+          <div class="cs-meta-value src-deck">Mobile App &amp; Website</div>
+        </div>
+        <div class="cs-meta-card">
+          <span class="cs-meta-label">Industry</span>
+          <div class="cs-meta-value src-claude">Outdoor Retail / E-commerce</div>
+        </div>
+        <!-- TODO (Ellie): add a Duration card here once you know it, e.g.
+        <div class="cs-meta-card">
+          <span class="cs-meta-label">Duration</span>
+          <div class="cs-meta-value">X Weeks</div>
+        </div>
+        then remove the "nk-meta-row" class above so it goes back to 5 columns. -->
+      </div>
+    </div>
+
+  </header>
+
+  <!-- ================= SHOWCASE FILM ================= -->
+  <section class="nk-film-band" aria-label="Noka walkthrough video">
+    <video src="images/noka-showcase.mp4" poster="images/noka-showcase-poster.jpg" autoplay loop muted playsinline preload="auto"
+           aria-label="Walkthrough of the Noka app: shop by activity, camping bundles, breadcrumbs, the product page, features and compare, reviews, and checkout"></video>
+  </section>
+
+  <nav class="cs-sidenav" id="csSubnav">
+    <a class="cs-sidenav-back" href="projects.html">&larr; Go Back</a>
+    <div class="cs-sidenav-links">
+      <a href="#problem" data-section="problem">Problem</a>
+      <a href="#research" data-section="research">Research</a>
+      <a href="#findings" data-section="findings">Pain Points</a>
+      <a href="#personas" data-section="personas">Personas</a>
+      <a href="#journey" data-section="journey">Journey</a>
+      <a href="#design" data-section="design">Design</a>
+      <a href="#refine" data-section="refine">Iteration</a>
+      <a href="#accessibility" data-section="accessibility">Accessibility</a>
+      <a href="#reflection" data-section="reflection">Reflection</a>
+    </div>
+  </nav>
+
+  <!-- ================= PROBLEM ================= -->
+  <section class="cs-section" id="problem">
+    <div class="cs-wrap">
+      <div class="cs-section-head">
+        <p class="cs-eyebrow">The Problem</p>
+        <h2>People need gear they can trust in the harshest conditions</h2>
+        <p class="cs-lede">Shopping for outdoor gear online is a long process of comparing quality, features, and prices. For people who would rather be on the trail instead of online shopping, <strong>the hardest part is finding gear they can rely on fast.</strong></p>
+      </div>
+
+      <div class="cs-rec-grid">
+        <div class="cs-rec-card">
+          <span class="cs-issue-num nk-label">Problem</span>
+          <h4>Seeing a product online is different than seeing it in action</h4>
+          <p>Users need a way to find gear that fits their experience level, and that has verified quality, reviews, and details.</p>
+        </div>
+        <div class="cs-rec-card">
+          <span class="cs-issue-num nk-label">Goal</span>
+          <h4 class="src-claude">Get people back in nature</h4>
+          <p class="src-reworded">Create an app and website where people can easily find and buy the gear they need, so they can spend less time shopping and more time outside.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= RESEARCH ================= -->
+  <section class="cs-section" id="research">
+    <div class="cs-wrap">
+      <div class="cs-section-head">
+        <p class="cs-eyebrow">Discover</p>
+        <h2>The research changed my entire perspective</h2>
+        <p class="cs-lede src-reworded">I interviewed outdoor enthusiasts about how they shop for camping and outdoor gear. I went in expecting one answer and came out with a very different one, and <strong>that shift shaped every design decision after it.</strong></p>
+      </div>
+
+      <div class="nk-assume">
+        <div class="nk-assume-card nk-assume-before">
+          <span class="nk-assume-tag">What I assumed</span>
+          <ul class="nk-chip-list">
+            <li class="nk-chip nk-chip--struck src-deck">Price</li>
+            <li class="nk-chip nk-chip--struck src-deck">Product variety</li>
+          </ul>
+          <p class="src-reworded">Shoppers would decide based on the best deal and the widest selection.</p>
+        </div>
+        <div class="nk-assume-arrow" aria-hidden="true">
+          <svg viewBox="0 0 48 24" fill="none"><path d="M2 12h40M34 4l8 8-8 8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="nk-assume-card nk-assume-after">
+          <span class="nk-assume-tag">What users told me</span>
+          <ul class="nk-chip-list">
+            <li class="nk-chip src-deck">Trust</li>
+            <li class="nk-chip src-deck">Durability</li>
+            <li class="nk-chip src-deck">Versatility</li>
+            <li class="nk-chip src-reworded">Speed</li>
+          </ul>
+          <p class="src-reworded">They wanted to quickly find reliable gear that fits their needs, without hours of comparing.</p>
+        </div>
+      </div>
+
+      <p class="cs-body-text nk-after-text src-reworded">So instead of building a bigger catalog with better filters for deals, I focused on <strong>a simpler shopping experience that helps people choose reliable gear without spending hours comparing products.</strong></p>
+    </div>
+  </section>
+
+  <!-- ================= PAIN POINTS ================= -->
+  <section class="cs-section" id="findings">
+    <div class="cs-wrap">
+      <div class="cs-section-head">
+        <p class="cs-eyebrow">Define</p>
+        <h2>Here's what users had to say</h2>
+        <p class="cs-lede">Across interviews, a clear pattern of common frustrations emerged.</p>
+      </div>
+
+      <div class="cs-desk">
+        <div class="cs-desk-grid">
+          <div class="cs-paper-card" data-issue-num="01">
+            <span class="cs-paper-tab">Pain Point 01</span>
+            <h3 class="cs-paper-title src-deck">Hard to judge quality online</h3>
+            <p class="cs-paper-body">Without being able to inspect the gear in person, users didn't know <strong>which gear they could rely on.</strong></p>
+          </div>
+          <div class="cs-paper-card" data-issue-num="02">
+            <span class="cs-paper-tab">Pain Point 02</span>
+            <h3 class="cs-paper-title src-reworded">Too much time researching</h3>
+            <p class="cs-paper-body">Users felt they needed to spend <strong>hours</strong> researching and comparing gear before making an investment.</p>
+          </div>
+          <div class="cs-paper-card" data-issue-num="03">
+            <span class="cs-paper-tab">Pain Point 03</span>
+            <h3 class="cs-paper-title src-reworded">Overwhelmed by options</h3>
+            <p class="cs-paper-body">Users need a way to quickly find a product that meets their needs. <strong>Technical details that matter to one user are just noise to another.</strong></p>
+          </div>
+          <div class="cs-paper-card" data-issue-num="04">
+            <span class="cs-paper-tab">Pain Point 04</span>
+            <h3 class="cs-paper-title src-reworded">Versatile gear is hard to find</h3>
+            <p class="cs-paper-body src-claude">Much quality gear is built for one specific use. Users wanted gear that <strong>fits how they actually camp.</strong></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PERSONAS ================= -->
+  <section class="cs-section cs-alt" id="personas">
+    <div class="cs-wrap">
+      <div class="cs-section-head">
+        <p class="cs-eyebrow">Personas</p>
+        <h2 class="src-claude">Two adventurers, two different needs</h2>
+        <p class="cs-lede">From my user interviews, I found that many users fit into one of two personas: an experienced climber who needs gear she can trust with her safety, and a busy dad who needs gear that survives three kids.</p>
+      </div>
+
+      <div class="nk-persona-grid">
+        <article class="nk-persona">
+          <img class="nk-persona-photo" src="images/persona-margo.jpg" alt="Portrait of Margo, smiling outdoors with trees behind her">
+          <header class="nk-persona-head">
+            <div>
+              <h3 class="nk-persona-name">Margo</h3>
+              <p class="nk-persona-role src-deck">Experienced rock climber</p>
+            </div>
+          </header>
+          <p class="nk-quote src-deck">&ldquo;I just want to find gear that I know has my back when rock climbing.&rdquo;</p>
+          <dl class="src-deck nk-facts">
+            <div><dt>Age</dt><dd>27</dd></div>
+            <div><dt>Occupation</dt><dd>Physical Therapist</dd></div>
+            <div><dt>Education</dt><dd>DPT</dd></div>
+            <div><dt>Hometown</dt><dd>Phoenix, AZ</dd></div>
+            <div><dt>Family</dt><dd>Single</dd></div>
+          </dl>
+          <p class="nk-bio src-reworded">Margo has bought climbing gear before but finds it hard to judge quality, especially online. She wants to spend as much of her free time outdoors as possible.</p>
+          <div class="src-reworded nk-gf">
+            <div>
+              <h4>Goals</h4>
+              <ul>
+                <li>Find trustworthy climbing gear</li>
+                <li>Spend as little time online as possible</li>
+              </ul>
+            </div>
+            <div>
+              <h4>Frustrations</h4>
+              <ul>
+                <li>Quality varies widely across brands</li>
+                <li>Search processes are overly complex</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="nk-persona">
+          <img class="nk-persona-photo" src="images/persona-bradley.jpg" alt="Portrait of Bradley, smiling on a forest road">
+          <header class="nk-persona-head">
+            <div>
+              <h3 class="nk-persona-name">Bradley</h3>
+              <p class="nk-persona-role src-deck">Busy dad &amp; outdoor lover</p>
+            </div>
+          </header>
+          <p class="nk-quote src-deck">&ldquo;I want camping gear that I can take with me on all my trips.&rdquo;</p>
+          <dl class="src-deck nk-facts">
+            <div><dt>Age</dt><dd>47</dd></div>
+            <div><dt>Occupation</dt><dd>Electrician</dd></div>
+            <div><dt>Education</dt><dd>Trade School</dd></div>
+            <div><dt>Hometown</dt><dd>Bozeman, MT</dd></div>
+            <div><dt>Family</dt><dd>Wife &amp; 3 kids</dd></div>
+          </dl>
+          <p class="nk-bio src-reworded">Bradley wants good-quality, general-purpose gear without extra features he'll never use, and it has to hold up to family camping trips.</p>
+          <div class="src-reworded nk-gf">
+            <div>
+              <h4>Goals</h4>
+              <ul>
+                <li>Find multipurpose gear that works in many situations</li>
+                <li>Find quality that survives heavy use from him and his kids</li>
+              </ul>
+            </div>
+            <div>
+              <h4>Frustrations</h4>
+              <ul>
+                <li>A lot of quality gear is too specialized</li>
+                <li>Needs gear that isn't fragile around kids</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="cs-subsection">
+        <h4 class="cs-subsection-title">Problem Statements</h4>
+        <div class="nk-statements">
+          <p class="src-claude"><strong>Margo</strong> is an experienced climber who needs <strong>gear she can trust</strong> because her safety depends on it, and she'd rather spend her free time outdoors than researching online.</p>
+          <p class="src-claude"><strong>Bradley</strong> is a busy dad who needs <strong>durable, multipurpose gear</strong> because it has to work on every kind of trip and hold up to three kids.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= JOURNEY MAPS ================= -->
+  <section class="cs-section" id="journey">
+    <div class="cs-wrap">
+      <div class="cs-section-head">
+        <p class="cs-eyebrow">Journey Maps</p>
+        <h2>The biggest friction point</h2>
+        <p class="cs-lede">Mapping both user journeys revealed a shared challenge: <strong>comparing gear.</strong> What started as excitement quickly became overwhelming, revealing an opportunity to make choosing the right gear easier.</p>
+      </div>
+
+      <div class="nk-tabs" role="tablist" aria-label="Choose a persona journey">
+        <button class="nk-tab is-active src-reworded" role="tab" aria-selected="true" aria-controls="journeyMargo" id="tabMargo">Margo: buying a climbing rope</button>
+        <button class="nk-tab src-reworded" role="tab" aria-selected="false" aria-controls="journeyBradley" id="tabBradley" tabindex="-1">Bradley: replacing the family tent</button>
+      </div>
+
+      <div class="nk-journey" id="journeyMargo" role="tabpanel" aria-labelledby="tabMargo">
+        <ol class="src-deck nk-stages">
+          <li class="nk-stage" data-mood="4">
+            <span class="nk-mood" aria-hidden="true">😄</span>
+            <span class="nk-mood-word">Excited</span>
+            <h4>Identify need</h4>
+            <ul><li>Realizes she needs new gear</li><li>Decides what she needs</li><li>Sets a rough budget</li></ul>
+          </li>
+          <li class="nk-stage" data-mood="3">
+            <span class="nk-mood" aria-hidden="true">🙂</span>
+            <span class="nk-mood-word">Hopeful</span>
+            <h4>Browse gear</h4>
+            <ul><li>Opens Noka</li><li>Browses climbing gear</li><li>Filters for relevant products</li></ul>
+          </li>
+          <li class="nk-stage nk-stage--low" data-mood="1">
+            <span class="nk-mood" aria-hidden="true">😵‍💫</span>
+            <span class="nk-mood-word">Overwhelmed</span>
+            <h4>Compare options</h4>
+            <ul><li>Opens products in several tabs</li><li>Compares features</li><li>Checks prices</li></ul>
+          </li>
+          <li class="nk-stage" data-mood="3">
+            <span class="nk-mood" aria-hidden="true">🧐</span>
+            <span class="nk-mood-word">Careful &rarr; Confident</span>
+            <h4>Validate quality</h4>
+            <ul><li>Reads reviews</li><li>Checks official safety info</li><li>Looks at real-world use</li></ul>
+          </li>
+          <li class="nk-stage" data-mood="4">
+            <span class="nk-mood" aria-hidden="true">😎</span>
+            <span class="nk-mood-word">Confident</span>
+            <h4>Purchase</h4>
+            <ul><li>Chooses a product</li><li>Adds it to cart</li><li>Completes checkout</li></ul>
+          </li>
+        </ol>
+        <div class="src-deck nk-opps">
+          <h4 class="cs-subsection-title">Opportunities</h4>
+          <ul>
+            <li>Recommend gear based on activity and needs</li>
+            <li>Activity-based categories and filters</li>
+            <li>Side-by-side comparison of similar products</li>
+            <li>Show reviews, testing and certifications, and manufacturing details</li>
+            <li>Keep checkout simple</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="nk-journey" id="journeyBradley" role="tabpanel" aria-labelledby="tabBradley" hidden>
+        <ol class="src-deck nk-stages">
+          <li class="nk-stage" data-mood="4">
+            <span class="nk-mood" aria-hidden="true">💪</span>
+            <span class="nk-mood-word">Motivated</span>
+            <h4 class="src-claude">Identify need</h4>
+            <ul><li>Notices the old tent needs replacing</li><li>Considers the family's needs</li><li>Sets a budget</li></ul>
+          </li>
+          <li class="nk-stage" data-mood="2">
+            <span class="nk-mood" aria-hidden="true">🤔</span>
+            <span class="nk-mood-word">Unsure</span>
+            <h4 class="src-claude">Browse gear</h4>
+            <ul><li>Browses family-size tents</li><li>Looks for multipurpose options</li><li>Filters by use and size</li></ul>
+          </li>
+          <li class="nk-stage nk-stage--low" data-mood="1">
+            <span class="nk-mood" aria-hidden="true">😤</span>
+            <span class="nk-mood-word">Frustrated</span>
+            <h4 class="src-claude">Compare options</h4>
+            <ul class="src-reworded"><li>Compares features and price</li><li>Weeds out unnecessary features</li></ul>
+          </li>
+          <li class="nk-stage" data-mood="3">
+            <span class="nk-mood" aria-hidden="true">😌</span>
+            <span class="nk-mood-word">Reassured</span>
+            <h4 class="src-claude">Validate quality</h4>
+            <ul><li>Reads long-term reviews</li><li>Checks materials and warranty</li><li>Looks at real-world use</li></ul>
+          </li>
+          <li class="nk-stage" data-mood="4">
+            <span class="nk-mood" aria-hidden="true">😎</span>
+            <span class="nk-mood-word">Confident</span>
+            <h4 class="src-claude">Purchase</h4>
+            <ul><li>Chooses the best value</li><li>Adds it to cart</li><li>Checks out</li></ul>
+          </li>
+        </ol>
+        <div class="src-deck nk-opps">
+          <h4 class="cs-subsection-title">Opportunities</h4>
+          <ul>
+            <li>Recommend gear based on family size and camping style</li>
+            <li>Highlight versatile, everyday camping gear</li>
+            <li>Clearly explain which features matter and why</li>
+            <li>Show durability testing, warranties, materials, and long-term reviews</li>
+            <li>Reinforce long-term value and warranty during checkout</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= DESIGN ================= -->
+  <section class="cs-section cs-alt" id="design">
+    <div class="cs-wrap">
+      <div class="cs-section-head">
+        <p class="cs-eyebrow">Design</p>
+        <h2>My design process from start to finish</h2>
+        <p class="cs-lede src-reworded">I started on paper, pulling inspiration from a range of sources while keeping the research and market in mind. Then I moved to digital wireframes and a low-fidelity prototype, with one rule: <strong>keep the path to the right gear as short as possible.</strong></p>
+      </div>
+      <figure class="nk-sketch">
+        <img src="images/noka-sketches.jpg" alt="Hand-drawn paper wireframes: five variations of the Shop All screen, labeled with products, filters, and search">
+        <figcaption>
+          <span class="nk-label">Paper wireframes</span>
+          <h4 class="src-claude">Sketch it first</h4>
+          <p class="src-claude">Five quick takes on the Shop All screen, exploring where products, filters, and search should live.</p>
+        </figcaption>
+      </figure>
+
+
+      <ol class="nk-flow src-reworded">
+        <li><span class="nk-flow-num">1</span><strong>Home</strong><span>Featured collections to browse at a glance</span></li>
+        <li><span class="nk-flow-num">2</span><strong>Shop All</strong><span>Search, highlighted products, filters, categories</span></li>
+        <li><span class="nk-flow-num">3</span><strong>Product</strong><span>Large photos, variants, reviews up top</span></li>
+        <li><span class="nk-flow-num">4</span><strong>Checkout</strong><span>One clear, simple cart</span></li>
+      </ol>
+
+      <div class="cs-rec-grid">
+        <div class="cs-rec-card nk-wire-card">
+          <div class="nk-phone nk-wire-phone"><div class="nk-phone-screen" tabindex="0" aria-label="Wireframe: Shop All, scrollable"><img src="images/noka-wire-shop.png" alt="Digital wireframe of the Shop All screen: search bar, hero with Shop Now button, filter and sort icons, and a grid of category cards"></div></div>
+          <span class="cs-issue-num nk-label">Wireframe &middot; Shop All</span>
+          <h4 class="src-claude">Save time, narrow fast</h4>
+          <p class="src-reworded">A search bar up top for people who know what they want. Highlighted products in a hero for easy browsing. Filters and categories to cut the catalog down to what fits.</p>
+        </div>
+        <div class="cs-rec-card nk-wire-card">
+          <div class="nk-phone nk-wire-phone"><div class="nk-phone-screen" tabindex="0" aria-label="Wireframe: Product page, scrollable"><img src="images/noka-wire-product.png" alt="Digital wireframe of the product page: large product image, thumbnails, category, name, star rating, description, Add to Cart, feature icons, and a You might also like section"></div></div>
+          <span class="cs-issue-num nk-label">Wireframe &middot; Product page</span>
+          <h4 class="src-claude">Show the quality</h4>
+          <p class="src-reworded">Large, detailed photos and videos of the product in use. Easy previews of color and style variants. A review preview at the top, so quality is visible at a glance.</p>
+        </div>
+      </div>
+      <div class="cs-subsection">
+        <h4 class="cs-subsection-title">The High-Fidelity Design</h4>
+        <p class="cs-body-text src-claude">Every screen traces back to a pain point. <strong>Hover over (or scroll inside) a phone to see the full screen.</strong></p>
+
+        <div class="nk-screens">
+          <figure class="nk-screen">
+            <div class="nk-phone"><div class="nk-phone-screen" tabindex="0" aria-label="Home screen, scrollable"><img src="images/noka-home.jpg" alt="Noka home screen: an Everest climbing collection hero, category cards for camping and fishing, a grid of jackets, and a 'A tent that lasts' tent promo"></div></div>
+            <figcaption><strong>Home.</strong> Gear is sorted into collections upfront so browsing starts with a short list instead of the whole catalog.</figcaption>
+          </figure>
+          <figure class="nk-screen">
+            <div class="nk-phone"><div class="nk-phone-screen" tabindex="0" aria-label="Camping category screen, scrollable"><img src="images/noka-camping.jpg" alt="Noka camping category: a Glacier Backpack hero, Home / Camping breadcrumbs, product categories, Beginner and Advanced camping bundles, and a product grid"></div></div>
+            <figcaption><strong>Camping.</strong> Beginner and Advanced bundles recommend gear by experience level, so adventurers can find gear faster and spend more time outdoors. They also help first-time adventurers make sure nothing is missing from their packing list.</figcaption>
+          </figure>
+          <figure class="nk-screen">
+            <div class="nk-phone"><div class="nk-phone-screen" tabindex="0" aria-label="Tents screen"><img src="images/noka-tents-screen.jpg" alt="Noka tents listing with search, filter and sort controls, Camping / Tents breadcrumbs, and a two-column grid of tents"></div></div>
+            <figcaption><strong>Tents.</strong> Users can find tents by using sort and filters to narrow down the options and cut through the noise.</figcaption>
+          </figure>
+          <figure class="nk-screen">
+            <div class="nk-phone"><div class="nk-phone-screen" tabindex="0" aria-label="Product page, scrollable"><img src="images/noka-product.jpg" alt="Summit Ridge 4-Person Tent product page with a large photo, labeled color swatches, price, star rating, description, Add to Cart button, customer photos, and written reviews"></div></div>
+            <figcaption><strong>Product.</strong> Big product photos and videos show detail up close, ratings sit beside the price, and real customer photos, videos, and reviews answer &ldquo;will this hold up?&rdquo;</figcaption>
+          </figure>
+          <figure class="nk-screen">
+            <div class="nk-phone"><div class="nk-phone-screen" tabindex="0" aria-label="Cart screen"><img src="images/noka-cart.jpg" alt="My Cart screen with a tent and a backpack, quantity controls, subtotal of $259, and a Checkout button"></div></div>
+            <figcaption><strong>Cart.</strong> A simple ending: just the items, the total, and one big Checkout button.</figcaption>
+          </figure>
+        </div>
+        <!-- TODO (Ellie): add your Figma prototype link here if you'd like:
+        <p class="nk-proto-link"><a class="cs-surprise-trigger" href="YOUR-FIGMA-LINK" target="_blank" rel="noopener">Try the prototype &rarr;</a></p> -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ITERATION ================= -->
+  <section class="cs-section" id="refine">
+    <div class="cs-wrap">
+      <div class="cs-section-head">
+        <p class="cs-eyebrow">Usability Testing</p>
+        <h2>How usability testing changed my designs</h2>
+        <p class="cs-lede src-reworded">Usability testing showed people could move <em>forward</em> through Noka just fine. Getting <em>back</em> was the problem. Two changes came straight out of those sessions.</p>
+        <!-- TODO (Ellie): add your study details here (type, location,
+             number of participants, session length), e.g.
+             "I ran X moderated usability studies with Y participants..." -->
+      </div>
+
+      <div class="nk-change-grid">
+        <article class="nk-change">
+          <span class="cs-issue-num nk-label">Change 01</span>
+          <h4 class="src-deck">Added breadcrumbs</h4>
+          <p class="nk-change-row src-deck"><span class="nk-pill nk-pill--before">Found</span>Users could move forward through pages but couldn't easily go back.</p>
+          <p class="nk-change-row src-reworded"><span class="nk-pill nk-pill--after">Fixed</span>Breadcrumbs on every category page show where you are and take you back one level with a single tap.</p>
+          <figure class="nk-detail"><img src="images/noka-detail-breadcrumbs.jpg" alt="Close-up of the Camping / Tents breadcrumb row between the filter and sort icons"></figure>
+        </article>
+        <article class="nk-change">
+          <span class="cs-issue-num nk-label">Change 02</span>
+          <h4 class="src-claude">Made &ldquo;Home&rdquo; obvious</h4>
+          <p class="nk-change-row src-deck"><span class="nk-pill nk-pill--before">Found</span>Users didn't realize tapping the logo would take them back to the home screen.</p>
+          <p class="nk-change-row src-reworded"><span class="nk-pill nk-pill--after">Fixed</span>Added an explicit Home option, kept the logo linked home, and added a fallback, so there's always a clear way back.</p>
+          <div class="nk-ba">
+            <figure><span class="nk-pill nk-pill--before">Before</span><img src="images/noka-menu-before.png" alt="Original menu listing Camping, Fishing, Mountain Climbing, Rock Climbing, and Mountain Biking, with no Home option"></figure>
+            <figure><span class="nk-pill nk-pill--after">After</span><img src="images/noka-menu-after.png" alt="Updated menu with Home added at the top, above Camping, Fishing, Mountain Climbing, Rock Climbing, and Mountain Biking"></figure>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ACCESSIBILITY ================= -->
+  <section class="cs-section cs-alt" id="accessibility">
+    <div class="cs-wrap">
+      <div class="cs-section-head">
+        <p class="cs-eyebrow">Accessibility</p>
+        <h2>Designed with real people in mind</h2>
+        <p class="cs-lede">Gear shopping should be accessible to everyone.</p>
+      </div>
+
+      <div class="nk-a11y-grid">
+        <div class="cs-rec-card">
+          <span class="nk-a11y-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 010 18z" fill="currentColor"/></svg></span>
+          <h4 class="src-reworded">High contrast</h4>
+          <p class="src-reworded">Black, white, and full-bleed photography keep text and controls easy to see for users with low vision.</p>
+        </div>
+        <div class="cs-rec-card">
+          <span class="nk-a11y-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M3 8.5a2.5 2.5 0 012.5-2.5h0A2.5 2.5 0 018 8.5v0A2.5 2.5 0 015.5 11h0A2.5 2.5 0 013 8.5z" fill="currentColor"/><path d="M11 8.5h10M3 16h18M3 20h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+          <h4 class="src-reworded">Colors labeled by name</h4>
+          <p class="src-reworded">Every color swatch has a text label, so choosing a variant never depends on seeing color alone.</p>
+          <img class="nk-a11y-img" src="images/noka-detail-colors.jpg" alt="Red, Blue, and Black color swatches, each labeled with its name underneath">
+        </div>
+        <div class="cs-rec-card">
+          <span class="nk-a11y-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="16" rx="3" stroke="currentColor" stroke-width="2"/><path d="M3 16l5-5 4 4 3-3 6 6" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="16" cy="9" r="1.6" fill="currentColor"/></svg></span>
+          <h4 class="src-reworded">Large product images</h4>
+          <p class="src-reworded">Big, simple images help users with cognitive disabilities, or anyone who finds dense layouts hard to process.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= REFLECTION ================= -->
+  <section class="cs-section cs-reflection" id="reflection">
+    <div class="cs-wrap">
+      <div class="cs-section-head">
+        <p class="cs-eyebrow">Reflection</p>
+        <h2>What I learned</h2>
+      </div>
+      <p class="cs-body-text">The biggest lesson I learned was that good design isn't necessarily about having all the bells and whistles. It's about creating something beautiful that works the way users need it to. For Noka, the answer wasn't more pages or complex designs; <strong>it was a simple process that gave users the info that mattered to them, when they needed it.</strong></p>
+      <!-- TODO (Ellie): add a sentence or two on the impact here, ideally
+           something a participant said about the final design. -->
+
+      <p class="cs-pull">Noka started as a camping store and became a tool that adventurers can depend on: fewer tabs and less second-guessing mean more time outside.</p>
+      <p class="cs-signoff">Thanks for reading! <a class="cs-surprise-trigger" href="projects.html">See more projects &rarr;</a></p>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-logo">ellie</div>
+      <nav class="footer-links">
+        <a href="https://linkedin.com/in/ellietalbot" target="_blank" rel="noopener">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.5 8.25h4V23h-4V8.25zM8.5 8.25h3.83v2.01h.05c.53-1 1.84-2.06 3.79-2.06 4.06 0 4.81 2.67 4.81 6.14V23h-4v-6.7c0-1.6-.03-3.66-2.23-3.66-2.24 0-2.58 1.75-2.58 3.55V23h-4V8.25z" fill="currentColor"/>
+          </svg>
+          LinkedIn
+        </a>
+        <a href="mailto:hello@ellietalbot.design">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M2 5.5h20a1 1 0 011 1V18a1 1 0 01-1 1H2a1 1 0 01-1-1V6.5a1 1 0 011-1z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M1.5 6.2L12 13.5l10.5-7.3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Email
+        </a>
+        <a href="resume.pdf" target="_blank" rel="noopener">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M6 2.5H14L19 7.5V19.5C19 20.6 18.1 21.5 17 21.5H6C4.9 21.5 4 20.6 4 19.5V4.5C4 3.4 4.9 2.5 6 2.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M13.5 2.6V6.8C13.5 7.35 13.95 7.8 14.5 7.8H18.7" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M8 13h8M8 16.5h8M8 9.5h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+          Resume
+        </a>
+      </nav>
+    </div>
+    <div class="footer-inner footer-bottom">
+      <p>&copy; 2026 Ellie Talbot. Designed &amp; built with a little bit of magic.</p>
+    </div>
+  </footer>
+
+<script>
+  // section + card reveal on scroll (same pattern as the ticketing case study)
+  const csItems = document.querySelectorAll('.cs-section, .cs-meta-card, .cs-rec-card, .cs-paper-card, .nk-persona, .nk-screen, .nk-change');
+  if ('IntersectionObserver' in window){
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if (e.isIntersecting){
+          e.target.classList.add('is-visible');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.08 });
+    csItems.forEach(i => io.observe(i));
+  } else {
+    csItems.forEach(i => i.classList.add('is-visible'));
+  }
+
+  // scrollspy for the side nav
+  const subnavLinks = document.querySelectorAll('.cs-sidenav-links a');
+  const spySections = document.querySelectorAll('.cs-section[id]');
+  if ('IntersectionObserver' in window && subnavLinks.length){
+    const spy = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        if (entry.isIntersecting){
+          const id = entry.target.id;
+          subnavLinks.forEach(a => a.classList.toggle('active', a.dataset.section === id));
+        }
+      });
+    }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+    spySections.forEach(s => spy.observe(s));
+  }
+
+  // side nav shows once you've scrolled past the hero AND the showcase
+  // film, so it never floats over the video
+  (function(){
+    const sidenav = document.getElementById('csSubnav');
+    const blockers = [document.querySelector('.cs-hero'), document.querySelector('.nk-film-band')].filter(Boolean);
+    if (!sidenav || !blockers.length || !('IntersectionObserver' in window)) return;
+    const showing = new Map(blockers.map(b => [b, true]));
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => showing.set(e.target, e.isIntersecting));
+      sidenav.classList.toggle('is-visible', ![...showing.values()].some(Boolean));
+    }, { threshold: 0, rootMargin: '-160px 0px 0px 0px' });
+    blockers.forEach(b => io.observe(b));
+  })();
+
+  // ---- copy review mode: ON by default while Ellie rewrites the copy.
+  //      Colors every piece of text by where it came from. The button in
+  //      the legend hides/shows the colors. BEFORE PUBLISHING: set
+  //      REVIEW_COPY to false (or delete this block). ----
+  const REVIEW_COPY = false;
+  (function(){
+    if (!REVIEW_COPY) return;
+    document.body.classList.add('review-copy');
+    const lg = document.createElement('div');
+    lg.className = 'src-legend';
+    lg.innerHTML = '<strong>Copy review</strong>'
+      + '<span><i class="sw sw-deck"></i>From your slides</span>'
+      + '<span><i class="sw sw-reworded"></i>Your slides, reworded by Claude</span>'
+      + '<span><i class="sw sw-claude"></i>Written by Claude</span>'
+      + '<button type="button" class="src-toggle">Hide colors</button>';
+    document.body.appendChild(lg);
+    const btn = lg.querySelector('.src-toggle');
+    btn.addEventListener('click', () => {
+      const on = document.body.classList.toggle('review-copy');
+      btn.textContent = on ? 'Hide colors' : 'Show colors';
+    });
+  })();
+
+  // hero b-roll: hold on the poster frame for people who prefer reduced motion
+  (function(){
+    const v = document.querySelector('.nk-hero-video');
+    if (v && window.matchMedia('(prefers-reduced-motion: reduce)').matches){ v.removeAttribute('autoplay'); v.pause(); }
+  })();
+
+  // journey map tabs (arrow keys move between tabs, per the ARIA tabs pattern)
+  (function(){
+    const tabs = Array.from(document.querySelectorAll('.nk-tab'));
+    function select(tab){
+      tabs.forEach(t => {
+        const on = t === tab;
+        t.classList.toggle('is-active', on);
+        t.setAttribute('aria-selected', on);
+        t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+      });
+    }
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => select(tab));
+      tab.addEventListener('keydown', e => {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        const next = tabs[(i + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length];
+        select(next); next.focus();
+      });
+    });
+  })();
+
+  // phone screens: on hover, slowly scroll the full-length screen inside
+  // its phone frame (like scrolling the real app); on touch devices the
+  // screen is just a normal scrollable area
+  (function(){
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    document.querySelectorAll('.nk-screens .nk-phone-screen, .nk-wire-phone .nk-phone-screen').forEach(screen => {
+      let raf = null;
+      function run(dir){
+        cancelAnimationFrame(raf);
+        const speed = dir > 0 ? 1.6 : 4;
+        (function step(){
+          const max = screen.scrollHeight - screen.clientHeight;
+          const nextTop = Math.max(0, Math.min(max, screen.scrollTop + dir * speed));
+          screen.scrollTop = nextTop;
+          if ((dir > 0 && nextTop < max) || (dir < 0 && nextTop > 0)) raf = requestAnimationFrame(step);
+        })();
+      }
+      screen.addEventListener('mouseenter', () => run(1));
+      screen.addEventListener('mouseleave', () => run(-1));
+      screen.addEventListener('wheel', () => cancelAnimationFrame(raf), { passive: true });
+    });
+  })();
+</script>
+<script src="js/nav.js"></script>
+</body>
+</html>

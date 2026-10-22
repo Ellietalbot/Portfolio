@@ -5,30 +5,36 @@
 (function(){
   const projects = [
     {
-      title: 'BYUI Ticketing', tag: 'UX', date: 'Spring 2025', bg: 'linear-gradient(160deg,#BFE3FF,#5BA6FF)',
+      title: 'BYUI Ticketing', tag: 'UX', date: 'Spring 2025', bg: 'var(--orange-tint)',
       href: 'ticketing-case-study.html',
-      image: 'images/ticketing-event-pair-pink.jpg',
+      image: 'images/proj-web-ticketing.jpg',
       icon: `<rect x="18" y="30" width="64" height="40" rx="8" fill="none" stroke="#1A1A1A" stroke-width="2.4"/>
              <path d="M18 44h64" stroke="#1A1A1A" stroke-width="2.4"/>
              <path d="M32 44v26" stroke="#1A1A1A" stroke-width="2" stroke-dasharray="3 4"/>`
+    },
+    {
+      title: 'Noka Camping Supply', tag: 'UX', date: 'Google UX Certificate',
+      bg: 'var(--orange-tint)',
+      href: 'noka-case-study.html',
+      image: 'images/proj-noka.jpg'
     },
     // coming soon — no case study page yet, so these render as non-clickable
     // cards. once a page exists: add an `href` and remove `comingSoon`.
     {
       title: 'Registration Redesign', tag: 'UX', date: 'Coming soon', comingSoon: true,
-      bg: 'var(--orange-soft)', image: 'images/registration-cover.jpg'
+      bg: 'var(--orange-tint)', image: 'images/proj-registration.jpg'
     },
     {
       title: 'Student Health', tag: 'UX', date: 'Coming soon', comingSoon: true,
-      bg: 'var(--orange-soft)', image: 'images/studenthealth-cover.jpg'
+      bg: 'var(--orange-tint)', image: 'images/proj-web-health.jpg'
     },
     {
       title: 'BYUI Design System', tag: 'UX', date: 'Coming soon', comingSoon: true,
-      bg: 'var(--orange-soft)', image: 'images/designsystem-colors-cover.jpg'
+      bg: 'var(--orange-tint)', image: 'images/proj-ds-grid.jpg'
     },
     {
       title: 'SafeWalk', tag: 'UX', date: 'Coming soon', comingSoon: true,
-      bg: 'var(--orange-soft)', image: 'images/safewalk-map-cover.jpg'
+      bg: 'var(--orange-tint)', image: 'images/proj-safewalk.jpg'
     }
   ];
 

@@ -1577,3 +1577,7 @@
   .cs-section{ padding: 60px 0; }
   .cs-section-head{ margin-bottom: 32px; }
 }
+
+/* keep the site nav above the full-bleed hero (the hero tucks up under it
+   with a negative margin, so without this it painted over the nav) */
+.nav-wrap{ position: relative; z-index: 100; }

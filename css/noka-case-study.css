@@ -1,0 +1,775 @@
+/* Noka case study — builds on ticketing-case-study.css (hero, sections,
+   paper cards, rec cards, side nav, reveal-on-scroll) and only adds the
+   pieces this project needs: phone frames, the assumption flip, persona
+   cards, journey map, flow steps, and the iteration/accessibility cards.
+   Same restraint as the rest of the site: one orange accent, hairline
+   borders, ink for emphasis. */
+
+/* ---------------- HERO ---------------- */
+.nk-hero{
+  background: #111311;
+  padding-bottom: 0;
+}
+.nk-hero-bg{
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(60% 50% at 85% 20%, rgba(250,140,5,0.22), rgba(250,140,5,0) 70%),
+    radial-gradient(50% 45% at 10% 90%, rgba(80,120,90,0.35), rgba(80,120,90,0) 70%),
+    linear-gradient(180deg, #151815 0%, #0c0e0c 100%);
+}
+.nk-meta-row{ grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 760px){
+  .nk-meta-row{ grid-template-columns: repeat(2, 1fr); }
+}
+
+.nk-hero-phones{
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 28px;
+  margin-top: 64px;
+  height: 340px;
+  overflow: hidden;
+  padding: 0 24px;
+}
+.nk-hero-phones .nk-phone{
+  width: 230px;
+  flex-shrink: 0;
+  box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+}
+.nk-hero-phones .nk-phone--sm{
+  width: 200px;
+  transform: translateY(56px) rotate(-4deg);
+  opacity: 0.85;
+}
+.nk-hero-phones .nk-phone--sm:last-child{ transform: translateY(56px) rotate(4deg); }
+.nk-hero-phones .nk-phone-screen{ overflow: hidden; }
+@media (max-width: 640px){
+  .nk-hero-phones{ height: 260px; gap: 14px; }
+  .nk-hero-phones .nk-phone{ width: 170px; }
+  .nk-hero-phones .nk-phone--sm{ width: 130px; }
+}
+
+/* ---------------- PHONE FRAME ---------------- */
+.nk-phone{
+  background: #0c0c0c;
+  border-radius: 34px;
+  padding: 8px;
+  box-shadow: 0 18px 40px rgba(0,0,0,0.18);
+}
+.nk-phone-screen{
+  aspect-ratio: 402 / 874;
+  border-radius: 27px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: #fff;
+  scrollbar-width: none;
+  overscroll-behavior: contain;
+}
+.nk-phone-screen::-webkit-scrollbar{ display: none; }
+.nk-phone-screen img{
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.nk-phone-screen:focus-visible{
+  outline: 3px solid var(--orange);
+  outline-offset: 3px;
+}
+
+/* ---------------- SMALL LABEL (replaces .cs-issue-num color per-section) ---------------- */
+.nk-label{
+  display: block;
+  margin-bottom: 12px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--orange);
+}
+#research .cs-eyebrow,
+#findings .cs-eyebrow,
+#personas .cs-eyebrow,
+#journey .cs-eyebrow,
+#design .cs-eyebrow,
+#refine .cs-eyebrow,
+#accessibility .cs-eyebrow,
+#problem .cs-eyebrow,
+#reflection .cs-eyebrow{ color: var(--orange); }
+
+/* ---------------- ASSUMPTION FLIP (research) ---------------- */
+.nk-assume{
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 20px;
+}
+.nk-assume-card{
+  border-radius: 20px;
+  padding: 26px;
+  border: 1px solid var(--line);
+  background: var(--white);
+}
+.nk-assume-before{
+  background: transparent;
+  border-style: dashed;
+  border-color: rgba(26,26,26,0.2);
+}
+.nk-assume-after{
+  box-shadow: 0 16px 34px rgba(250,140,5,0.14);
+  border-color: rgba(250,140,5,0.35);
+}
+.nk-assume-tag{
+  display: block;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-bottom: 14px;
+}
+.nk-assume-after .nk-assume-tag{ color: var(--orange); }
+.nk-assume-card p{
+  margin-top: 16px;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+.nk-chip-list{
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.nk-chip{
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--orange-soft);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 700;
+}
+.nk-chip--struck{
+  background: rgba(26,26,26,0.06);
+  color: var(--ink-soft);
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+  text-decoration-color: var(--orange);
+}
+.nk-assume-arrow{
+  color: var(--orange);
+  width: 48px;
+}
+.nk-assume-arrow svg{ width: 48px; height: 24px; display: block; }
+.nk-after-text{ margin-top: 36px; }
+@media (max-width: 700px){
+  .nk-assume{ grid-template-columns: 1fr; }
+  .nk-assume-arrow{ justify-self: center; transform: rotate(90deg); }
+}
+
+/* ---------------- PERSONAS ---------------- */
+.nk-persona-grid{
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+.nk-persona{
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.nk-persona.is-visible{ opacity: 1; transform: none; }
+.nk-persona:nth-child(2){ transition-delay: 120ms; }
+.nk-persona-photo{
+  display: block;
+  width: calc(100% + 56px);
+  max-width: none;
+  margin: -28px -28px 4px;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 24px 24px 0 0;
+}
+.nk-persona-head{
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.nk-avatar{
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--orange);
+  color: #fff;
+  font-weight: 800;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+.nk-avatar--alt{ background: var(--ink); }
+.nk-persona-name{
+  margin: 0;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+}
+.nk-persona-role{
+  font-size: 14px;
+  color: var(--ink-soft);
+  margin-top: 2px;
+}
+.nk-quote{
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--ink);
+  padding-left: 16px;
+  border-left: 3px solid var(--orange);
+}
+.nk-facts{
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  gap: 12px 16px;
+}
+.nk-facts dt{
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.nk-facts dd{
+  margin: 3px 0 0;
+  font-size: 14.5px;
+  font-weight: 700;
+}
+.nk-bio{
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+.nk-gf{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+.nk-gf h4{
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.nk-gf ul{
+  margin: 0;
+  padding-left: 18px;
+}
+.nk-gf li{
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+  margin-bottom: 6px;
+}
+.nk-statements{
+  display: grid;
+  gap: 14px;
+}
+.nk-statements p{
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 18px 22px;
+}
+.nk-statements strong{ color: var(--ink); }
+@media (max-width: 760px){
+  .nk-persona-grid{ grid-template-columns: 1fr; }
+  .nk-gf{ grid-template-columns: 1fr; }
+}
+
+/* ---------------- JOURNEY MAP ---------------- */
+.nk-tabs{
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 5px;
+  border-radius: 999px;
+  background: rgba(26,26,26,0.05);
+  margin-bottom: 32px;
+}
+.nk-tab{
+  all: unset;
+  cursor: pointer;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink-soft);
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.nk-tab:hover{ color: var(--ink); }
+.nk-tab.is-active{
+  background: var(--white);
+  color: var(--ink);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+.nk-tab:focus-visible{ outline: 2px solid var(--orange); outline-offset: 2px; }
+@media (max-width: 640px){
+  .nk-tabs{ border-radius: 20px; }
+  .nk-tab{ border-radius: 16px; }
+}
+
+.nk-stages{
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  position: relative;
+}
+.nk-stage{
+  position: relative;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 18px 14px 16px;
+  /* mood shifts the card up/down — a simple emotion curve */
+  margin-top: calc((4 - var(--mood, 3)) * 18px);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.nk-stage[data-mood="1"]{ --mood: 1; }
+.nk-stage[data-mood="2"]{ --mood: 2; }
+.nk-stage[data-mood="3"]{ --mood: 3; }
+.nk-stage[data-mood="4"]{ --mood: 4; }
+.nk-stage:hover{
+  transform: translateY(-4px);
+  box-shadow: 0 14px 28px rgba(0,0,0,0.08);
+}
+.nk-stage--low{
+  background: var(--orange-tint);
+  border-color: rgba(250,140,5,0.35);
+}
+.nk-mood{
+  display: block;
+  font-size: 28px;
+  line-height: 1;
+}
+.nk-mood-word{
+  display: block;
+  margin-top: 8px;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--orange);
+}
+.nk-stage h4{
+  margin: 10px 0 8px;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+.nk-stage ul{
+  margin: 0;
+  padding-left: 16px;
+}
+.nk-stage li{
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--ink-soft);
+  margin-bottom: 4px;
+}
+.nk-opps{
+  margin-top: 36px;
+  padding: 24px 26px;
+  border-radius: 20px;
+  background: var(--orange-mist);
+  border: 1px solid rgba(250,140,5,0.2);
+}
+.nk-opps .cs-subsection-title{ margin-top: 0; }
+.nk-opps ul{
+  margin: 0;
+  padding-left: 20px;
+  columns: 2;
+  column-gap: 32px;
+}
+.nk-opps li{
+  break-inside: avoid;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+@media (max-width: 860px){
+  .nk-stages{ grid-template-columns: 1fr; }
+  .nk-stage{ margin-top: 0; display: grid; grid-template-columns: 44px 1fr; column-gap: 12px; }
+  .nk-stage .nk-mood{ grid-row: span 4; align-self: start; }
+  .nk-stage .nk-mood-word{ margin-top: 0; }
+  .nk-opps ul{ columns: 1; }
+}
+
+/* ---------------- FLOW STEPS (design) ---------------- */
+.nk-flow{
+  list-style: none;
+  margin: 0 0 8px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  counter-reset: none;
+}
+.nk-flow li{
+  position: relative;
+  background: var(--ink);
+  color: #fff;
+  border-radius: 18px;
+  padding: 18px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.nk-flow li:not(:last-child)::after{
+  content: "→";
+  position: absolute;
+  right: -10px;
+  top: 50%;
+  transform: translate(50%, -50%);
+  color: var(--orange);
+  font-weight: 800;
+  z-index: 1;
+}
+.nk-flow-num{
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--orange);
+}
+.nk-flow strong{ font-size: 16px; }
+.nk-flow li > span:last-child{
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: rgba(255,255,255,0.7);
+}
+@media (max-width: 700px){
+  .nk-flow{ grid-template-columns: 1fr 1fr; gap: 12px; }
+  .nk-flow li::after{ display: none; }
+}
+
+/* ---------------- HIGH-FI SCREENS ---------------- */
+.nk-screens{
+  margin-top: 36px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 40px 24px;
+}
+.nk-screens .nk-screen{ flex: 0 1 calc((100% - 48px) / 3); }
+.nk-screen{
+  margin: 0;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.nk-screen.is-visible{ opacity: 1; transform: none; }
+.nk-screen:nth-child(2){ transition-delay: 80ms; }
+.nk-screen:nth-child(3){ transition-delay: 160ms; }
+.nk-screen .nk-phone{
+  max-width: 240px;
+  margin: 0 auto;
+  transition: transform 0.3s ease;
+}
+.nk-screen:hover .nk-phone{ transform: translateY(-6px); }
+.nk-screen figcaption{
+  margin-top: 16px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+.nk-screen figcaption strong{ color: var(--ink); }
+@media (max-width: 760px){
+  .nk-screens{ gap: 32px 16px; }
+  .nk-screens .nk-screen{ flex-basis: calc((100% - 16px) / 2); }
+}
+@media (max-width: 480px){
+  .nk-screens .nk-screen{ flex-basis: 100%; }
+  .nk-screen .nk-phone{ max-width: 260px; }
+}
+.nk-proto-link{ margin-top: 32px; }
+
+/* ---------------- ITERATION ---------------- */
+.nk-change-grid{
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+.nk-change{
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.nk-change.is-visible{ opacity: 1; transform: none; }
+.nk-change:nth-child(2){ transition-delay: 120ms; }
+.nk-change h4{
+  margin: 0 0 16px;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+.nk-change-row{
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+  margin-bottom: 12px;
+}
+.nk-pill{
+  display: inline-block;
+  margin-right: 8px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  vertical-align: 1px;
+}
+.nk-pill--before{ background: var(--cream-deep); color: var(--ink-soft); }
+.nk-pill--after{ background: var(--orange); color: #fff; }
+.nk-detail{
+  margin: auto 0 0;
+  padding-top: 10px;
+}
+.nk-detail img{
+  display: block;
+  width: 100%;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  box-shadow: 0 10px 22px rgba(0,0,0,0.06);
+}
+@media (max-width: 700px){
+  .nk-change-grid{ grid-template-columns: 1fr; }
+}
+
+/* ---------------- ACCESSIBILITY ---------------- */
+.nk-a11y-grid{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+.nk-a11y-icon{
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--orange-soft);
+  color: var(--orange-deep);
+  margin-bottom: 16px;
+}
+.nk-a11y-icon svg{ width: 22px; height: 22px; }
+.nk-a11y-img{
+  display: block;
+  margin-top: 16px;
+  width: 100%;
+  max-width: 220px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+}
+@media (max-width: 760px){
+  .nk-a11y-grid{ grid-template-columns: 1fr; }
+}
+
+/* ---------------- NEXT STEPS ---------------- */
+.nk-next{
+  margin: 0;
+  padding-left: 22px;
+}
+.nk-next li{
+  font-size: 15.5px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+  margin-bottom: 12px;
+}
+.nk-next li::marker{ color: var(--orange); font-weight: 800; }
+.nk-next strong{ color: var(--ink); }
+
+@media (prefers-reduced-motion: reduce){
+  .nk-persona, .nk-screen, .nk-change{ opacity: 1; transform: none; transition: none; }
+}
+
+/* ---------------- SHOWCASE FILM ----------------
+   Sits on plain white directly under the hero. The film itself is
+   rendered on #FFFFFF, so there's no visible edge: it reads as part
+   of the page rather than an embedded player. */
+.nk-hero{ padding-bottom: 72px; }
+.nk-film-band{
+  background: #FFFFFF;
+  padding: 24px 24px 0;
+}
+.nk-film-band video{
+  display: block;
+  width: 100%;
+  max-width: 1280px;
+  aspect-ratio: 16 / 9;
+  height: auto;
+  margin: 0 auto;
+  background: #FFFFFF;
+}
+@media (max-width: 640px){
+  .nk-hero{ padding-bottom: 48px; }
+  .nk-film-band{ padding: 8px 0 0; }
+}
+
+/* ---------------- COPY REVIEW MODE (on by default, see REVIEW_COPY in the page script) ----------------
+   Temporary: colors text by source so it can be rewritten. Safe to delete
+   this block and the src-* classes once the copy is final. */
+.review-copy .src-deck{ background: rgba(52,199,89,.28) !important; box-shadow: 0 0 0 4px rgba(52,199,89,.28); border-radius: 4px; }
+.review-copy .src-reworded{ background: rgba(255,204,0,.38) !important; box-shadow: 0 0 0 4px rgba(255,204,0,.38); border-radius: 4px; }
+.review-copy .src-claude{ background: rgba(255,45,85,.22) !important; box-shadow: 0 0 0 4px rgba(255,45,85,.22); border-radius: 4px; }
+.review-copy .cs-hero .src-deck,
+.review-copy .cs-hero .src-reworded,
+.review-copy .cs-hero .src-claude{ outline: 2px dashed currentColor; outline-offset: 6px; }
+.review-copy .nk-hero .src-deck{ background: rgba(52,199,89,.45) !important; }
+.review-copy .nk-hero .src-reworded{ background: rgba(255,204,0,.45) !important; color:#fff; }
+.review-copy .nk-hero .src-claude{ background: rgba(255,45,85,.45) !important; }
+.src-legend{
+  position: fixed; right: 20px; bottom: 20px; z-index: 999;
+  display: flex; flex-direction: column; gap: 8px;
+  padding: 16px 18px; border-radius: 16px; background: #fff; color: #1a1a1a;
+  border: 1px solid rgba(0,0,0,.1); box-shadow: 0 16px 40px rgba(0,0,0,.18);
+  font: 600 13px/1.3 Inter, sans-serif;
+}
+.src-legend strong{ font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: #6b6b6b; }
+.src-legend span{ display: flex; align-items: center; gap: 10px; }
+.src-legend .sw{ width: 16px; height: 16px; border-radius: 4px; }
+.sw-deck{ background: rgba(52,199,89,.5); }
+.sw-reworded{ background: rgba(255,204,0,.65); }
+.sw-claude{ background: rgba(255,45,85,.45); }
+.src-toggle{
+  margin-top: 6px; padding: 8px 12px; border-radius: 10px; border: 1px solid rgba(0,0,0,.15);
+  background: #1a1a1a; color: #fff; font: 600 13px Inter, sans-serif; cursor: pointer;
+}
+.src-toggle:hover{ background: #FA8C05; border-color: #FA8C05; }
+
+/* ---------------- PERSONAS ON WHITE ---------------- */
+#personas.cs-alt{ background: #FFFFFF; }
+#personas .nk-persona{
+  border: none;
+  box-shadow: 0 24px 48px -20px rgba(26,26,26,0.22), 0 6px 16px rgba(26,26,26,0.06);
+}
+#personas .nk-statements p{
+  border: none;
+  box-shadow: 0 14px 32px -16px rgba(26,26,26,0.2), 0 3px 10px rgba(26,26,26,0.05);
+}
+
+/* ---------------- BEFORE / AFTER (iteration cards) ---------------- */
+.nk-ba{
+  margin-top: auto;
+  padding-top: 10px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.nk-ba figure{ margin: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.nk-ba .nk-pill{ margin: 0; }
+.nk-ba img{
+  display: block;
+  width: 100%;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  box-shadow: 0 10px 22px rgba(0,0,0,.06);
+}
+
+/* ---------------- PROCESS: SKETCHES + WIREFRAMES ---------------- */
+.nk-sketch{
+  margin: 0 0 44px;
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 36px;
+  align-items: center;
+}
+.nk-sketch img{
+  display: block;
+  width: 100%;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  box-shadow: 0 18px 40px -20px rgba(0,0,0,.25);
+}
+.nk-sketch figcaption h4{
+  margin: 0 0 8px;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+.nk-sketch figcaption p{
+  font-size: 15.5px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+@media (max-width: 640px){
+  .nk-sketch{ grid-template-columns: 1fr; gap: 20px; }
+  .nk-sketch img{ max-width: 340px; }
+}
+.nk-wire-card{ display: flex; flex-direction: column; }
+.nk-wire-phone{
+  width: 230px;
+  max-width: 100%;
+  margin: 4px auto 24px;
+  padding: 7px;
+  border-radius: 36px;
+  box-shadow: 0 18px 36px -18px rgba(0,0,0,.35);
+}
+.nk-wire-phone .nk-phone-screen{ border-radius: 30px; }
+
+/* ---------------- HERO VIDEO BACKGROUND ----------------
+   B-roll montage with the Noka phone composited on the right third.
+   The shade keeps the left (where the text sits) dark and lets the
+   right side, with the phone, come through. */
+.nk-hero{ background: #0c0e0c; }
+.nk-hero-bg{ background: #0c0e0c; overflow: hidden; }
+.nk-hero-video{
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 100% 50%;
+}
+.nk-hero-shade{
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(10,11,10,.55) 0%, rgba(10,11,10,0) 22%, rgba(10,11,10,0) 70%, rgba(10,11,10,.55) 100%),
+    linear-gradient(90deg, rgba(10,11,10,.82) 0%, rgba(10,11,10,.72) 45%, rgba(10,11,10,.42) 72%, rgba(10,11,10,.2) 100%);
+}
+@media (max-width: 900px){
+  .nk-hero-video{ object-position: 35% 50%; }
+  .nk-hero-shade{ background: rgba(10,11,10,.68); }
+}
+
+
