@@ -50,7 +50,7 @@ a cover the same way and point its `image` at it in `js/projects-data.js`.
   the homepage. `color` is one of red, blue, green, yellow, pink.
 - **Colors:** only use the text/background pairs listed at the top of
   `css/base.css`. They're the ones that pass WCAG contrast.
-- **Email / LinkedIn:** search the HTML files for `ellietalbot`.
+- **Email / LinkedIn:** search the HTML files for `ellie.lou.talbot@gmail.com` and `elliebaumgart`.
 
 ## Motion
 Each motion acts out something the page is saying:
