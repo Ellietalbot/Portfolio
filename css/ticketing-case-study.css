@@ -1581,3 +1581,44 @@
 /* keep the site nav above the full-bleed hero (the hero tucks up under it
    with a negative margin, so without this it painted over the nav) */
 .nav-wrap{ position: relative; z-index: 100; }
+
+/* =====================================================================
+   SITE REDESIGN LAYER
+   Fits both case studies into the design system in base.css (quiet
+   type, wide display caps, cream / night). Content and interactions
+   above are unchanged.
+   ===================================================================== */
+.cs-title{
+  font-family: var(--display); font-stretch: 125%; font-weight: 700; text-transform: uppercase;
+  font-size: clamp(36px, 5.8vw, 84px); line-height: .98; letter-spacing: -0.01em;
+}
+.cs-eyebrow{ font-family: var(--body); font-weight: 500; letter-spacing: .38em !important; font-size: 12.5px; }
+.cs-section .cs-eyebrow{ color: var(--ink-soft); }
+.cs-section-head h2{ font-family: var(--body); font-weight: 500; letter-spacing: -0.02em; }
+.cs-back{ font-weight: 500; }
+
+/* shared-element morph: the project title flies in from the Work page */
+body:has(#research) .cs-title{ view-transition-name: title-ticketing; }
+.nk-hero .cs-title{ view-transition-name: title-noka; }
+
+/* Discover whiteboard: warm board, sticky notes in soft palette tints */
+#research{
+  background:
+    radial-gradient(rgba(29,27,28,0.16) 1.2px, transparent 1.2px) 0 0 / 24px 24px,
+    var(--cream-2);
+}
+#research .cs-stat-grid .cs-stat-card:nth-child(1){ background: #F6E3A6; }
+#research .cs-stat-grid .cs-stat-card:nth-child(2){ background: #F5D3E3; }
+#research .cs-stat-grid .cs-stat-card:nth-child(3){ background: #CFDDF0; }
+#research .cs-stat-grid .cs-stat-card:nth-child(4){ background: #CFE6D8; }
+#research .fj-comment-bubble{ background: var(--card); border: 1px solid var(--hair); }
+
+/* hero text sits on busy footage: a deeper scrim keeps white text above 7 : 1 */
+.cs-hero-bg::after{
+  background: linear-gradient(180deg, rgba(10,10,10,0.72) 0%, rgba(10,10,10,0.62) 45%, rgba(10,10,10,0.86) 100%);
+}
+.nk-hero-shade{
+  background: linear-gradient(180deg, rgba(10,10,10,0.7) 0%, rgba(10,10,10,0.6) 45%, rgba(10,10,10,0.85) 100%) !important;
+}
+/* the hero tucks under the 76px nav */
+.cs-hero{ margin-top: -76px; padding-top: 140px; }

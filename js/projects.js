@@ -1,176 +1,102 @@
-// Projects gallery logic — tag filtering and sorting (by date, both
-// directions, and alphabetically). Dates like "Winter 2025" are parsed
-// into a real sortable number so "Newest first" is actually chronological,
-// not just alphabetical luck.
+// Work page: renders the cards from projects-data.js and filters them by
+// status. Filter changes glide with the View Transitions API where
+// supported.
 (function(){
-  const projects = [
-    {
-      title: 'BYUI Ticketing', tag: 'UX', date: 'Spring 2025', bg: 'var(--orange-tint)',
-      href: 'ticketing-case-study.html',
-      image: 'images/proj-web-ticketing.jpg',
-      icon: `<rect x="18" y="30" width="64" height="40" rx="8" fill="none" stroke="#1A1A1A" stroke-width="2.4"/>
-             <path d="M18 44h64" stroke="#1A1A1A" stroke-width="2.4"/>
-             <path d="M32 44v26" stroke="#1A1A1A" stroke-width="2" stroke-dasharray="3 4"/>`
-    },
-    {
-      title: 'Noka Camping Supply', tag: 'UX', date: 'Google UX Certificate',
-      bg: 'var(--orange-tint)',
-      href: 'noka-case-study.html',
-      image: 'images/proj-noka.jpg'
-    },
-    // coming soon — no case study page yet, so these render as non-clickable
-    // cards. once a page exists: add an `href` and remove `comingSoon`.
-    {
-      title: 'Registration Redesign', tag: 'UX', date: 'Coming soon', comingSoon: true,
-      bg: 'var(--orange-tint)', image: 'images/proj-registration.jpg'
-    },
-    {
-      title: 'Student Health', tag: 'UX', date: 'Coming soon', comingSoon: true,
-      bg: 'var(--orange-tint)', image: 'images/proj-web-health.jpg'
-    },
-    {
-      title: 'BYUI Design System', tag: 'UX', date: 'Coming soon', comingSoon: true,
-      bg: 'var(--orange-tint)', image: 'images/proj-ds-grid.jpg'
-    },
-    {
-      title: 'SafeWalk', tag: 'UX', date: 'Coming soon', comingSoon: true,
-      bg: 'var(--orange-tint)', image: 'images/proj-safewalk.jpg'
-    }
-  ];
+  const projects = window.PROJECTS || [];
+  const cards = document.getElementById('cards');
+  const status = document.getElementById('filterStatus');
+  const buttons = Array.from(document.querySelectorAll('.filter-btn'));
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // parse "Season YYYY" into a sortable numeric value
-  const SEASON_ORDER = { spring: 0.0, summer: 0.25, fall: 0.5, winter: 0.75 };
-  function sortValue(dateStr){
-    // anything without a "Season YYYY" date (e.g. "Coming soon") has no
-    // real date to sort by — render() keeps those after the dated projects
-    if (!/^(spring|summer|fall|winter) \d{4}$/i.test(dateStr)) return null;
-    const [season, year] = dateStr.split(' ');
-    return parseInt(year, 10) + (SEASON_ORDER[season.toLowerCase()] ?? 0);
-  }
-  projects.forEach(p => p.sortVal = sortValue(p.date));
-
-  const grid = document.getElementById('grid');
-  const tagBar = document.getElementById('tagBar');
-  const sortSelect = document.getElementById('sortSelect');
-
-  let activeTag = 'All';
-  let sortMode = 'newest';
-
-  // a category (the "All" view or any single tag) always shows at least
-  // MIN_CARDS cards — real ones first, padded out with placeholders when
-  // there aren't enough real items yet. once real items reach MIN_CARDS,
-  // placeholders disappear entirely and the grid just keeps growing with
-  // whatever real items exist (6, 7, 8, ...).
-  const MIN_CARDS = 5;
-
-  function cardHTML(p){
-    const visual = p.image
-      ? `<img src="${p.image}" alt="${p.title} cover photo" loading="lazy">`
-      : `<svg viewBox="0 0 100 100">${p.icon}</svg>`;
-    return `
-      <div class="p-thumb" style="background:${p.bg}">
-        <span class="p-tag">${p.tag}</span>
-        ${visual}
-      </div>
-      <div class="p-meta">
-        <div class="p-title">${p.title}</div>
-        <div class="p-date">${p.date}</div>
-      </div>
-    `;
-  }
-
-  function placeholderHTML(){
-    return `
-      <div class="p-thumb p-thumb-placeholder">
-        <span class="p-tag p-tag-placeholder">Coming soon</span>
-        <svg viewBox="0 0 100 100"><path d="M50 30v40M30 50h40" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
-      </div>
-      <div class="p-meta">
-        <div class="p-title p-title-placeholder">New project</div>
-        <div class="p-date p-date-placeholder">TBA</div>
-      </div>
-    `;
-  }
-
-  function render(){
-    let list = activeTag === 'All' ? projects.slice() : projects.filter(p => p.tag === activeTag);
-
-    // date sorts only order projects that have a real date; "coming soon"
-    // projects are left out of that ordering and always follow, A–Z
-    const undated = (a, b) => (a.sortVal === null) - (b.sortVal === null);
-    if (sortMode === 'newest') list.sort((a, b) => undated(a, b) || (b.sortVal - a.sortVal) || a.title.localeCompare(b.title));
-    else if (sortMode === 'oldest') list.sort((a, b) => undated(a, b) || (a.sortVal - b.sortVal) || a.title.localeCompare(b.title));
-    else if (sortMode === 'az') list.sort((a, b) => a.title.localeCompare(b.title));
-
-    grid.innerHTML = '';
-
-    const actualItemCount = list.length;
-    const placeholderCount = Math.max(0, MIN_CARDS - actualItemCount);
-
-    // real items first — never replaced or recycled, just appended to
-    list.forEach((p) => {
-      const card = document.createElement(p.comingSoon ? 'div' : 'a');
-      card.className = 'p-card' + (p.comingSoon ? ' p-card-soon' : '');
-      if (!p.comingSoon) card.href = p.href || '#';
-      card.innerHTML = cardHTML(p);
-      grid.appendChild(card);
-    });
-
-    // pad up to MIN_CARDS only while the category is under-filled
-    for (let i = 0; i < placeholderCount; i++) {
-      const div = document.createElement('div');
-      div.className = 'p-card p-card-placeholder';
-      div.setAttribute('aria-hidden', 'true');
-      div.innerHTML = placeholderHTML();
-      grid.appendChild(div);
-    }
-  }
-
-  function buildTagBar(){
-    const uniqueTags = [...new Set(projects.map(p => p.tag))];
-    const all = ['All', ...uniqueTags];
-    if (!all.includes(activeTag)) activeTag = 'All'; // tag may have disappeared
-
-    tagBar.innerHTML = '';
-    all.forEach((tag) => {
-      const btn = document.createElement('button');
-      btn.className = 'tag-pill' + (tag === activeTag ? ' active' : '');
-      btn.textContent = tag;
-      btn.addEventListener('click', () => {
-        activeTag = tag;
-        tagBar.querySelectorAll('.tag-pill').forEach(b => b.classList.toggle('active', b === btn));
-        render();
-      });
-      tagBar.appendChild(btn);
-    });
-  }
-
-  // ---- dynamic add/remove — keeps tag bar + grid in sync automatically ----
-  function addProject(p){
-    p.sortVal = sortValue(p.date);
-    projects.push(p);
-    buildTagBar();
-    render();
-  }
-
-  function removeProject(predicate){
-    const idx = projects.findIndex(predicate);
-    if (idx === -1) return false;
-    projects.splice(idx, 1);
-    buildTagBar();
-    render();
-    return true;
-  }
-
-  sortSelect.addEventListener('change', () => {
-    sortMode = sortSelect.value;
-    render();
+  projects.forEach((p, i) => {
+    const live = p.status === 'live';
+    const li = document.createElement('li');
+    li.className = 'card';
+    li.dataset.status = p.status;
+    li.style.viewTransitionName = `card-${p.id}`;
+    li.style.viewTransitionClass = 'card';
+    const tag = live ? 'a' : 'div';
+    li.innerHTML = `
+      <${tag} class="card-link" ${live ? `href="${p.href}"` : ''}>
+        <div class="card-media" data-iris style="--ix:${i % 2 ? '100%' : '0%'};--iy:100%"><img src="${p.image}" alt="${live ? '' : p.title + ' cover'}" loading="lazy"></div>
+        <p class="tracked card-top" data-reveal><span>${String(i + 1).padStart(2, '0')}</span><span>${live ? (p.when || '') : 'In progress'}</span></p>
+        <h2 class="wide wide-m card-title" data-reveal style="--d:1"><span class="dot" style="--c:var(--${p.color})" aria-hidden="true"></span><span ${live ? `style="view-transition-name:title-${p.id}"` : ''}>${p.title}</span></h2>
+        <p class="card-desc" data-reveal style="--d:2">${p.desc}</p>
+        <p data-reveal style="--d:3">${live ? '<span class="card-cta">View case study <span aria-hidden="true">&rarr;</span></span>' : '<span class="card-soon">Case study coming soon</span>'}</p>
+      </${tag}>`;
+    cards.appendChild(li);
   });
 
-  buildTagBar();
-  render();
+  // ---------- pebbles: one soft shape per project, in its color ----------
+  // They overlap like risograph ink and slowly change shape. Filtering
+  // shrinks the pebbles of projects that are hidden.
+  const holder = document.querySelector('.pebbles');
+  let pebbles = [];
+  if (holder && projects.length){
+    const NS = 'http://www.w3.org/2000/svg', n = projects.length;
+    const svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('viewBox', '-150 -100 300 200');
+    svg.setAttribute('focusable', 'false');
+    // a loose cluster: golden-angle spiral, squashed into a wide oval
+    const seeds = projects.map((p, i) => {
+      const ang = i * 2.39996 + 0.6, rad = 33 * Math.sqrt(i + 0.6);
+      return {
+        x: Math.cos(ang) * rad * 1.75, y: Math.sin(ang) * rad * 0.95,
+        R: 38 - i * 1.6,
+        w: [0, 1, 2].map(k => ({ a: [0.07, 0.05, 0.03][k], ph: i * 1.7 + k * 2.1, sp: 0.00018 + 0.00007 * ((i + k) % 3) }))
+      };
+    });
+    seeds.forEach((sd, i) => {
+      const path = document.createElementNS(NS, 'path');
+      path.setAttribute('class', 'pebble');
+      path.style.setProperty('--i', i);
+      path.style.fill = `var(--${projects[i].color})`;
+      svg.appendChild(path);
+      pebbles.push(path);
+    });
+    holder.appendChild(svg);
 
-  // exposed so projects can be added/removed at runtime (e.g. from a future
-  // CMS/admin flow or the console) and have the grid react immediately
-  window.ProjectsGallery = { addProject, removeProject };
+    // smooth closed shape through 10 wobbling points (Catmull-Rom → Bézier)
+    const shape = (sd, t) => {
+      const P = [], N = 10;
+      for (let j = 0; j < N; j++){
+        const th = j / N * Math.PI * 2;
+        let r = 1;
+        sd.w.forEach((w, k) => { r += w.a * Math.sin((k + 2) * th + w.ph + t * w.sp * (k + 2)); });
+        P.push([sd.x + Math.cos(th) * sd.R * r, sd.y + Math.sin(th) * sd.R * r]);
+      }
+      let d = `M${P[0][0].toFixed(1)},${P[0][1].toFixed(1)}`;
+      for (let j = 0; j < N; j++){
+        const p0 = P[(j - 1 + N) % N], p1 = P[j], p2 = P[(j + 1) % N], p3 = P[(j + 2) % N];
+        d += `C${(p1[0] + (p2[0] - p0[0]) / 6).toFixed(1)},${(p1[1] + (p2[1] - p0[1]) / 6).toFixed(1)} ${(p2[0] - (p3[0] - p1[0]) / 6).toFixed(1)},${(p2[1] - (p3[1] - p1[1]) / 6).toFixed(1)} ${p2[0].toFixed(1)},${p2[1].toFixed(1)}`;
+      }
+      return d + 'Z';
+    };
+    const draw = (t) => seeds.forEach((sd, i) => pebbles[i].setAttribute('d', shape(sd, t)));
+    draw(0);
+    if (!reduce){
+      let visible = true, raf = 0;
+      const loop = (t) => { draw(t); raf = visible && !document.hidden ? requestAnimationFrame(loop) : 0; };
+      const wake = () => { if (!raf && visible && !document.hidden) raf = requestAnimationFrame(loop); };
+      if ('IntersectionObserver' in window) new IntersectionObserver(es => { visible = es[0].isIntersecting; wake(); }).observe(holder);
+      document.addEventListener('visibilitychange', wake);
+      wake();
+    }
+  }
+
+  const count = (f) => f === 'all' ? projects.length : projects.filter(p => p.status === f).length;
+  buttons.forEach(b => b.querySelector('.count').textContent = count(b.dataset.filter));
+
+  function apply(filter){
+    cards.querySelectorAll('.card').forEach(c => { c.hidden = !(filter === 'all' || c.dataset.status === filter); });
+    pebbles.forEach((el, i) => el.classList.toggle('is-out', !(filter === 'all' || projects[i].status === filter)));
+    buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.filter === filter)));
+    const n = count(filter);
+    status.textContent = `Showing ${n} project${n === 1 ? '' : 's'}`;
+  }
+  buttons.forEach(b => b.addEventListener('click', () => {
+    const f = b.dataset.filter;
+    if (document.startViewTransition && !reduce) document.startViewTransition(() => apply(f));
+    else apply(f);
+  }));
 })();

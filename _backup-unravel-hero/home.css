@@ -1,0 +1,97 @@
+/* =====================================================================
+   HOME — four scenes
+   ===================================================================== */
+
+/* ---------------- SCENE 1 · HERO ---------------- */
+.hero{
+  position: relative;
+  min-height: calc(90svh - 76px);
+  display: grid; place-items: center;
+  padding: 48px var(--gutter) 150px;  /* clear the scroll cue below */
+  overflow: hidden;
+}
+/* the knot: flat solid lines behind the text that unravel one by one and
+   wind off the page (js/home.js). It is only there for a few seconds. */
+.hero-threads{ position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.hero-text{ position: relative; text-align: center; display: grid; justify-items: center; gap: clamp(22px, 2.8vw, 36px); }
+.hero-kicker{ padding: 0 var(--gutter); }
+.hero-name{ display: grid; gap: .04em; }
+.hero-name span{ display: block; }
+.hero-line{ margin: 0; color: var(--ink); font-size: clamp(19px, 1.9vw, 26px); line-height: 1.4; }
+
+.scroll-cue{
+  position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%);
+  display: grid; justify-items: center; gap: 10px;
+  text-decoration: none; color: var(--ink-soft);
+  min-height: 44px; padding: 4px 12px;
+}
+.js .hero .scroll-cue{ opacity: 0; transition: opacity .8s ease; }
+.js .hero.settled .scroll-cue{ opacity: 1; }
+.scroll-cue .tracked{ font-size: 11px; }
+.scroll-cue i{ width: 1.5px; height: 40px; background: currentColor; transform-origin: top; animation: cue 2.2s var(--ease) infinite; }
+@keyframes cue{ 0%{ transform: scaleY(0); } 50%{ transform: scaleY(1); transform-origin: top; } 51%{ transform-origin: bottom; } 100%{ transform: scaleY(0); transform-origin: bottom; } }
+
+/* ---------------- SCENE 3 · WORK ---------------- */
+.work{ padding-top: clamp(24px, 4vw, 56px); scroll-margin-top: 76px; }
+.work-head{ margin-bottom: clamp(44px, 5vw, 72px); display: grid; gap: 22px; }
+.work-head .quiet{ max-width: 52ch; }
+
+.features{ list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(72px, 9vw, 128px); }
+.feature{
+  display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+  gap: clamp(28px, 4.5vw, 72px); align-items: center;
+}
+/* the lead case study gets the full width: cover first, details in a row beneath */
+.feature:first-child{ grid-template-columns: 1fr; gap: 36px; }
+.feature:first-child .feature-media{ aspect-ratio: 16 / 9; }
+.feature:first-child .feature-text{
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) auto; column-gap: clamp(24px, 4vw, 64px); align-items: end;
+}
+.feature:first-child .feature-num{ grid-column: 1 / -1; }
+.feature:first-child .feature-title{ grid-row: 2 / span 2; align-self: start; }
+.feature:first-child .feature-desc{ grid-column: 2; grid-row: 2; }
+.feature:first-child .feature-meta{ grid-column: 2; grid-row: 3; }
+.feature:first-child .feature-text > p:last-child{ grid-column: 3; grid-row: 2 / span 2; align-self: center; }
+@media (max-width: 860px){
+  .feature:first-child .feature-text{ grid-template-columns: 1fr; }
+  .feature:first-child .feature-text > *{ grid-column: auto !important; grid-row: auto !important; }
+}
+.feature:nth-child(even) .feature-media{ order: 2; }
+.feature-media{
+  position: relative; display: block;
+  border-radius: 20px; overflow: hidden;
+  aspect-ratio: 16 / 11;
+  background: var(--cream-2);
+}
+.feature-media img{ width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
+a.feature-media:hover img{ transform: scale(1.04); }
+.feature-text{ display: grid; gap: 14px; justify-items: start; }
+.feature-num{ color: var(--ink-soft); }
+.feature-title{ display: flex; align-items: center; gap: 16px; }
+.feature-title .dot{ width: 18px; height: 18px; transition: transform .6s var(--spring); }
+.feature:hover .feature-title .dot{ transform: scale(1.5); }
+.feature-desc{ color: var(--ink-soft); max-width: 40ch; }
+.feature-meta{ font-size: 14.5px; color: var(--ink-soft); }
+.feature-soon{ font-size: 15px; font-weight: 600; color: var(--ink-soft); display: inline-flex; align-items: center; gap: 10px; min-height: 44px; }
+.feature-soon::before{ content: ""; width: 22px; border-top: 1.5px dashed currentColor; }
+@media (max-width: 860px){
+  .feature{ grid-template-columns: 1fr; }
+  .feature:nth-child(even) .feature-media{ order: 0; }
+}
+.work-more{ margin-top: clamp(64px, 8vw, 110px); text-align: center; }
+
+/* ---------------- SCENE 4 · VENN ---------------- */
+.venn{ margin-top: clamp(120px, 14vw, 200px); padding: clamp(100px, 12vw, 170px) 0 clamp(90px, 11vw, 150px); overflow: hidden; }
+.venn-inner{ text-align: center; display: grid; justify-items: center; }
+.venn h2{ margin-top: 22px; }
+.venn-figure{ margin: clamp(40px, 6vw, 72px) 0 0; width: min(100%, 860px); }
+.venn-figure svg{ width: 100%; height: auto; overflow: visible; }
+.venn-labels{ position: relative; height: 40px; margin-top: 22px; font-size: clamp(17px, 1.8vw, 22px); }
+.venn-labels span{ position: absolute; top: 0; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; }
+.venn-labels span:nth-child(1){ left: 21.5%; }
+.venn-labels span:nth-child(2){ left: 50%; }
+.venn-labels span:nth-child(3){ left: 78.5%; }
+.venn-note{ margin-top: 40px; max-width: 52ch; }
+
+/* the work page / venn neighbours: no double gap before the footer */
+.venn + .site-footer, main:has(> .venn:last-child) + .site-footer{ margin-top: 0; border-top: 1px solid var(--hair-night); }
