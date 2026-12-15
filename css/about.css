@@ -294,3 +294,54 @@
   .now-tag::before{ animation: none; }
 }
 
+
+/* =====================================================================
+   ABOUT (simplified): hello, what I do, experience, off the clock.
+   One visual language throughout: hairlines, palette dots, plain photos.
+   ===================================================================== */
+.about2 .a2-block{ padding-top: clamp(96px, 11vw, 150px); }
+.about2 .a2-head{ display: grid; gap: 18px; margin-bottom: clamp(36px, 4.5vw, 56px); }
+.about2 .a2-head .quiet{ max-width: 58ch; }
+
+/* what I do: one photo, three skills */
+.a2-do{ display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 5vw, 80px); align-items: start; }
+.a2-photo{ margin: 0; border-radius: 18px; overflow: hidden; aspect-ratio: 4 / 5; }
+.a2-photo img{ width: 100%; height: 100%; object-fit: cover; }
+.a2-skills{ list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--hair); }
+.a2-skills li{ padding: 26px 0; border-bottom: 1px solid var(--hair); display: grid; gap: 8px; }
+.a2-skills h3{ display: flex; align-items: center; gap: 12px; font-size: clamp(22px, 2.2vw, 28px); font-weight: 600; }
+.a2-skills h3 .dot{ width: 11px; height: 11px; }
+.a2-skills p{ color: var(--ink-soft); font-size: 17px; max-width: 52ch; }
+.a2-skills .a2-tools{ font-size: 14.5px; color: var(--ink); }
+
+/* experience: plain rows */
+.a2-exp{ list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--hair); }
+.a2-exp li{ display: grid; grid-template-columns: 150px minmax(0, 1fr) minmax(0, 1.2fr); gap: 12px clamp(20px, 3vw, 48px); padding: 24px 0; border-bottom: 1px solid var(--hair); align-items: baseline; }
+.a2-when{ font-size: 14px; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.a2-exp h3{ font-size: 19px; font-weight: 600; }
+.a2-org{ font-size: 14.5px; color: var(--ink-soft); margin-top: 2px; }
+.a2-exp li > p:last-child{ color: var(--ink-soft); font-size: 16px; }
+.a2-more{ display: inline-flex; margin-top: 28px; }
+
+/* off the clock: three photos, same size */
+.a2-photos{ display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 2vw, 28px); }
+.a2-photos figure{ margin: 0; }
+.a2-photos img{ width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 16px; }
+.a2-photos figcaption{ margin-top: 12px; font-size: 14.5px; color: var(--ink-soft); }
+
+@media (max-width: 860px){
+  .a2-do{ grid-template-columns: 1fr; }
+  .a2-photo{ aspect-ratio: 4 / 3; }
+  .a2-exp li{ grid-template-columns: 1fr; gap: 4px; }
+  .a2-photos{ grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 72%; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; }
+  .a2-photos figure{ scroll-snap-align: start; }
+}
+
+/* hello: a line drawing of me in riso blue ink */
+.avatar{ margin: 0; justify-self: end; width: min(100%, 420px); color: var(--blue); }
+.avatar-art{ display: block; width: 100%; height: auto; }
+@media (max-width: 860px){ .avatar{ justify-self: start; width: min(70%, 300px); } }
+
+/* hand-drawn icons beside each skill, in riso blue like the avatar */
+.skill-ill{ width: 52px; height: 52px; flex-shrink: 0; color: var(--blue); }
+.a2-skills h3{ gap: 16px; }

@@ -510,3 +510,6 @@
 @media (max-width: 860px){ .sw-personas, .sw-three{ grid-template-columns: 1fr; } }
 #testing .counts div{ justify-content: flex-end; }
 #testing .counts dd{ font-size: clamp(44px, 6vw, 88px); }
+
+/* SafeWalk personas: a hand-drawn face for each, in riso blue */
+.persona-ill{ width: 88px; height: 88px; color: var(--blue); margin-bottom: 6px; }
