@@ -1,0 +1,12 @@
+# Files that stay in the repo but are NOT published to the live site
+.git
+.gitignore
+.vscode
+.DS_Store
+**/.DS_Store
+_backup-*
+Claude outputs
+images/_to_delete
+Folder.tsx
+README.md
+wrangler.jsonc
