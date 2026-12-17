@@ -1,0 +1,361 @@
+/* =====================================================================
+   THEME.CSS  —  "printshop" restyle
+   Loaded LAST on every page, so it layers on top of base.css and each
+   page's own stylesheet. Delete this file (and its <link> tags) to get
+   the original look back.
+
+   Direction (from the Pinterest board): Swiss-poster type, flat
+   risograph colors that overlap, warm paper, a hint of print grain.
+
+   Ground rules this file sticks to:
+   - Every color has a job. Tomato = "you can click / you are here",
+     the other colors tell projects and groups apart.
+   - Decoration stays in the margins (hero, page headers, footer);
+     reading areas stay calm, high-contrast ink on paper.
+   - All text/background pairs below pass WCAG AA (4.5:1+).
+   ===================================================================== */
+
+:root{
+  /* palette */
+  --paper:      #FBF5EA;   /* page background, warm uncoated stock   */
+  --paper-deep: #F3E9D6;   /* quiet fills: inactive bubbles, panels  */
+  --ink:        #1D1B19;
+  --ink-soft:   #5E5850;   /* 6.5:1 on paper                         */
+  --tomato:     #C93C1C;   /* primary accent; text-safe (4.7:1)      */
+  --tomato-pop: #EE5A36;   /* bright fill, ink text only             */
+  --cobalt:     #2E4BD8;   /* white text OK                          */
+  --forest:     #1E6A4B;   /* white text OK                          */
+  --marigold:   #F4B43C;   /* fill only, ink text                    */
+  --pink:       #F3A9C9;   /* fill only, ink text                    */
+
+  --display: 'Bricolage Grotesque', 'Inter', sans-serif;
+
+  /* re-point the original variables, so every existing rule that used
+     the old orange/white palette picks up the new one automatically */
+  --cream:       var(--paper);
+  --cream-deep:  var(--paper-deep);
+  --orange:      var(--tomato);
+  --orange-1:    var(--tomato-pop);
+  --orange-2:    var(--tomato-pop);
+  --orange-mid:  var(--tomato-pop);
+  --orange-deep: #9E2C12;
+  --orange-soft: #FADCD2;
+  --orange-tint: #F8E2D6;
+  --orange-mist: #FCF0E8;
+  --white:       #FFFDF8;  /* cards: a touch lighter than the paper */
+  --line:        rgba(29,27,25,0.14);
+  --imsg-blue:   var(--cobalt);
+  --imsg-grey:   var(--paper-deep);
+}
+
+html, body{ overflow-x: clip; }  /* stops the hero stickers widening the page on phones */
+body{ background: var(--paper); color: var(--ink); }
+
+/* print grain — one fixed layer, very faint, never intercepts clicks */
+body::after{
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.07;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+@media (prefers-reduced-transparency: reduce){ body::after{ display: none; } }
+
+/* ---------------- TYPE ---------------- */
+h1, h2, h3,
+.logo, .footer-logo,
+.pg-title, .headline, .folder-title, .p-title,
+.cs-title, .cs-section-head h2, .story-text h2{
+  font-family: var(--display);
+  font-variation-settings: "opsz" 96;
+}
+.pg-title, .headline, .cs-title{
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.0;
+}
+.pg-title{ font-size: clamp(44px, 6.4vw, 76px); margin: 14px 0 16px; }
+@media (min-width: 861px){ .pg-head{ padding-right: 280px; } }
+
+/* eyebrows become small printed labels — they tell you where you are */
+.pg-eyebrow, .section-eyebrow{
+  display: inline-block;
+  color: #fff;
+  background: var(--tomato);
+  padding: 5px 11px 4px;
+  border-radius: 4px;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+}
+
+/* the marker swipe used for "you are here" + one highlighted phrase */
+.marker{
+  background: linear-gradient(transparent 58%, var(--marigold) 58%, var(--marigold) 92%, transparent 92%);
+  padding: 0 0.08em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* ---------------- NAV ---------------- */
+nav{
+  background: rgba(251,245,234,0.86);
+  border: 1.5px solid var(--ink);
+  box-shadow: none;
+}
+nav::after{ display: none; }
+.logo, .footer-logo{ font-weight: 800; letter-spacing: -0.04em; }
+.logo::after, .footer-logo::after{
+  content: "";
+  display: inline-block;
+  width: 0.3em; height: 0.3em;
+  margin-left: 0.08em;
+  border-radius: 50%;
+  background: var(--tomato-pop);
+}
+.nav-links a{ opacity: 1; z-index: 0; }
+.nav-links a:hover, .nav-links a.active{ color: var(--ink); }
+.nav-links a::after{
+  height: 7px;
+  bottom: 1px;
+  border-radius: 1px;
+  background: var(--marigold);
+  z-index: -1;
+}
+
+/* primary buttons: flat ink with a printed offset on hover */
+.say-hi, .see-all{
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 999px;
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.say-hi:hover, .see-all:hover, .say-hi:focus-visible, .see-all:focus-visible{
+  opacity: 1;
+  transform: translate(-2px, -2px);
+  box-shadow: 3px 3px 0 var(--tomato-pop);
+}
+.mobile-menu{ background: var(--paper); border: 1.5px solid var(--ink); box-shadow: 0 18px 40px rgba(29,27,25,0.14); }
+.mobile-menu a.active{ color: var(--tomato); }
+
+/* keyboard focus is always visible, in one consistent style */
+a:focus-visible, button:focus-visible, select:focus-visible, [tabindex]:focus-visible{
+  outline: 2.5px solid var(--cobalt);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* ---------------- PAGE HEADERS (projects / about) ----------------
+   A small cluster of overlapping print shapes sits in the empty right
+   side of the header. Hidden on narrow screens so it never crowds text. */
+.pg-head{ position: relative; padding-top: 72px; }
+.pg-sub{ font-size: 17px; }
+.pg-shapes{
+  position: absolute;
+  right: 24px;
+  top: 60px;
+  width: 230px;
+  height: 190px;
+  pointer-events: none;
+}
+.pg-shapes span{ position: absolute; display: block; mix-blend-mode: multiply; }
+.pg-shapes .s1{ width: 130px; height: 130px; border-radius: 50%; left: 18px; top: 0; background: var(--cobalt); opacity: .9; }
+.pg-shapes .s2{ width: 150px; height: 75px; border-radius: 150px 150px 0 0; right: 0; top: 92px; background: var(--marigold); }
+.pg-shapes .s3{ width: 64px; height: 120px; border-radius: 40px; left: 0; top: 64px; background: var(--pink); transform: rotate(-24deg); }
+.pg-shapes--about .s1{ background: var(--forest); }
+.pg-shapes--about .s2{ background: var(--pink); }
+.pg-shapes--about .s3{ background: var(--tomato-pop); }
+@media (max-width: 860px){ .pg-shapes{ display: none; } }
+
+/* ---------------- FOOTER ----------------
+   A strip of the palette replaces the hairline — it marks the end of
+   the page and quietly restates the color system. */
+.site-footer{ border-top: none; position: relative; }
+.site-footer::before{
+  content: "";
+  display: block;
+  height: 10px;
+  background: linear-gradient(90deg,
+    var(--tomato-pop) 0 20%, var(--marigold) 20% 40%, var(--pink) 40% 60%,
+    var(--cobalt) 60% 80%, var(--forest) 80% 100%);
+}
+.footer-links a{ opacity: 1; }
+.footer-links a:hover{ color: var(--tomato); }
+
+/* =====================================================================
+   HOME
+   ===================================================================== */
+/* memoji backdrop: the original circle stays (the scroll animation is
+   measured against it), now a flat tomato disc with two overlapping
+   print shapes behind it */
+.memoji-glow{
+  background: var(--tomato-pop);
+  box-shadow: none;
+}
+.memoji-stage::before, .memoji-stage::after{
+  content: "";
+  position: absolute;
+  mix-blend-mode: multiply;
+  z-index: 1;
+  pointer-events: none;
+}
+.memoji-stage::before{          /* marigold half-disc, lower left */
+  width: 170px; height: 85px;
+  border-radius: 170px 170px 0 0;
+  background: var(--marigold);
+  left: calc(50% - 168px);
+  top: 120px;
+  transform: rotate(-14deg);
+}
+.memoji-stage::after{           /* cobalt ring-ish disc, upper right */
+  width: 104px; height: 104px;
+  border-radius: 50%;
+  background: var(--cobalt);
+  opacity: .85;
+  left: calc(50% + 46px);
+  top: 96px;
+}
+.memoji-face{ z-index: 3; }
+
+.sticker.code{ background: var(--cobalt); font-family: var(--display); }
+.memoji-stage .tag-pill{
+  background: var(--paper);
+  border: 1.5px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  font-family: var(--display);
+}
+.name-pill{
+  background: var(--paper);
+  border: 1.5px solid var(--ink);
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.eyebrow{ color: var(--ink-soft); }
+.headline{ font-size: clamp(36px, 6vw, 68px); max-width: 1000px; text-wrap: balance; }
+.headline .marker{ white-space: nowrap; }
+
+.bubble.in{ background: var(--paper-deep); border: 1px solid var(--line); }
+.bubble.out{ background: var(--cobalt); }
+
+/* featured projects */
+.projects-icon{ color: var(--tomato); }
+.projects-head h2{ font-size: clamp(30px, 4vw, 46px); letter-spacing: -0.03em; }
+
+/* each folder gets its own ink color, like a set of printed folders.
+   The text color flips per folder so it stays readable. */
+.project-card{ --folder: var(--white); --folder-ink: var(--ink); --folder-soft: var(--ink-soft); }
+.projects-grid .project-card:nth-child(1){ --folder: var(--tomato-pop); }
+.projects-grid .project-card:nth-child(2){ --folder: var(--cobalt); --folder-ink: #fff; --folder-soft: rgba(255,255,255,.85); }
+.projects-grid .project-card:nth-child(3){ --folder: var(--marigold); }
+.folder-shape svg path{ fill: var(--folder); }
+.folder-shape{ filter: drop-shadow(0 18px 28px rgba(29,27,25,0.16)); }
+.folder-content .card-type, .folder-title{ color: var(--folder-ink); }
+.folder-content .card-date{ color: var(--folder-ink); opacity: .85; font-weight: 600; }
+.folder-content .soon-chip{ background: var(--paper); color: var(--ink); }
+.folder-title{ font-size: 31px; letter-spacing: -0.03em; }
+.card-desc{ color: var(--ink-soft); }
+
+/* =====================================================================
+   PROJECTS GALLERY
+   ===================================================================== */
+.control-bar .tag-pill{ background: var(--white); border: 1.5px solid var(--line); }
+.control-bar .tag-pill:hover{ border-color: var(--ink); }
+.control-bar .tag-pill.active{ background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.sort-select{ background-color: var(--white); border: 1.5px solid var(--line); }
+
+/* accent color cycles through the palette card by card; on hover the
+   thumbnail lifts off a solid block of that color (a print offset) */
+.grid .p-card{ --accent: var(--tomato-pop); }
+.grid .p-card:nth-child(4n+2){ --accent: var(--cobalt); }
+.grid .p-card:nth-child(4n+3){ --accent: var(--marigold); }
+.grid .p-card:nth-child(4n+4){ --accent: var(--forest); }
+.p-thumb{
+  border-radius: 20px;
+  box-shadow: 0 0 0 var(--accent);
+  transition: transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s cubic-bezier(.2,.8,.2,1);
+}
+.p-card:hover .p-thumb, .p-card:focus-visible .p-thumb{
+  transform: translate(-6px, -6px);
+  box-shadow: 10px 10px 0 var(--accent);
+}
+.p-tag{                      /* tags stay neutral: color here would read as a category */
+  background: var(--ink);
+  color: var(--paper);
+  border: none;
+  backdrop-filter: none;
+  box-shadow: none;
+  border-radius: 5px;
+  letter-spacing: 0.06em;
+}
+.p-meta{ text-align: left; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-top: 16px; }
+.p-title{ font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
+.p-date{ margin-top: 0; white-space: nowrap; }
+.p-card-soon .p-date{ color: var(--tomato); }
+.p-thumb-placeholder{
+  background: repeating-linear-gradient(135deg, var(--paper), var(--paper) 10px, var(--paper-deep) 10px, var(--paper-deep) 20px);
+  border-color: rgba(29,27,25,0.2);
+}
+.p-card-placeholder:hover .p-thumb-placeholder{ box-shadow: none; transform: none; }
+.p-tag-placeholder{ background: var(--paper); color: var(--ink-soft); }
+
+/* =====================================================================
+   ABOUT
+   ===================================================================== */
+.story-section{ background: transparent; }
+.story-card{ box-shadow: 12px 12px 0 var(--pink); }
+.story-text h2{ font-size: clamp(26px, 3vw, 34px); line-height: 1.12; letter-spacing: -0.025em; }
+.story-text p{ color: var(--ink-soft); }
+.cta-btn{ border: 1.5px solid var(--ink); background: transparent; }
+.cta-btn:hover{ background: var(--ink); color: var(--paper); }
+
+.tabs{ border-bottom: 1.5px solid var(--line); }
+.tab::after{ height: 4px; bottom: -2px; background: var(--tomato); }
+
+.accordion-item, .edu-item, .toolkit-group{ border: 1.5px solid var(--line); background: var(--white); }
+.accordion-head{ background: var(--white); }
+.accordion-item.open{ border-color: var(--ink); }
+
+/* skill groups each get one tint, so you can scan by group */
+.skill-pill{ background: var(--white); border: 1.5px solid transparent; }
+.skill-group:nth-child(5n+1) .skill-pill{ background: #FADCD2; }
+.skill-group:nth-child(5n+2) .skill-pill{ background: #DCE2FA; }
+.skill-group:nth-child(5n+3) .skill-pill{ background: #FCEBC6; }
+.skill-group:nth-child(5n+4) .skill-pill{ background: #D6EADF; }
+.skill-group:nth-child(5n+5) .skill-pill{ background: #FBE0EC; }
+
+.toolkit-popover{ background: var(--paper); border: 1.5px solid var(--ink); box-shadow: 6px 6px 0 var(--marigold); }
+
+/* =====================================================================
+   CASE STUDIES
+   Kept to the single tomato accent so long reading stays calm; they
+   pick up the paper, type, and nav/footer from above.
+   ===================================================================== */
+.cs-section-head h2{ letter-spacing: -0.03em; }
+.cs-title{ font-size: clamp(44px, 7vw, 80px); }
+.cs-section .cs-eyebrow{ color: var(--tomato); }
+.nk-hero-bg{
+  background:
+    radial-gradient(60% 50% at 85% 20%, rgba(238,90,54,0.26), rgba(238,90,54,0) 70%),
+    radial-gradient(50% 45% at 10% 90%, rgba(30,106,75,0.4), rgba(30,106,75,0) 70%),
+    linear-gradient(180deg, #151815 0%, #0c0e0c 100%);
+}
+
+/* the Discover whiteboard: warm paper board, sticky notes in the
+   palette's lighter tints (real sticky pads come in mixed colors) */
+#research{
+  background:
+    radial-gradient(rgba(29,27,25,0.16) 1.2px, transparent 1.2px) 0 0 / 24px 24px,
+    #F7EFE0;
+}
+#research .cs-stat-grid .cs-stat-card:nth-child(1){ background: #FCE3A6; }
+#research .cs-stat-grid .cs-stat-card:nth-child(2){ background: #FBD3E3; }
+#research .cs-stat-grid .cs-stat-card:nth-child(3){ background: #D5DEFA; }
+#research .cs-stat-grid .cs-stat-card:nth-child(4){ background: #CFE7DA; }
+#research .fj-comment-bubble{ background: var(--white); border: 1px solid var(--line); }
+
+@media (prefers-reduced-motion: reduce){
+  .say-hi, .see-all, .p-thumb{ transition: none; }
+}
