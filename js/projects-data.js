@@ -1,7 +1,6 @@
 // One list of projects, shared by the homepage and the Work page.
 // To publish a "coming soon" project: give it an `href` and set
-// `status: 'live'`. `color` picks its palette dot (red, blue, green,
-// yellow, pink, mint). Covers are 1600 x 1100 images in images/cover-*.jpg.
+// `status: 'live'`. `color` picks its palette dot (red, pink or blue). Covers are 1600 x 1100 images in images/cover-*.jpg.
 window.PROJECTS = [
   {
     id: 'ticketing',
@@ -26,7 +25,7 @@ window.PROJECTS = [
     status: 'live',
     href: 'noka-case-study.html',
     image: 'images/cover-noka.jpg',
-    color: 'green',
+    color: 'pink',
     featured: true
   },
   {
@@ -51,7 +50,7 @@ window.PROJECTS = [
     status: 'live',
     href: 'safewalk-case-study.html',
     image: 'images/cover-safewalk-widget.jpg',
-    color: 'yellow',
+    color: 'red',
     featured: true
   },
   {
@@ -74,6 +73,6 @@ window.PROJECTS = [
     when: 'In progress',
     status: 'soon',
     image: 'images/cover-health.jpg',
-    color: 'mint'
+    color: 'blue'
   }
 ];

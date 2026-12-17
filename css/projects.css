@@ -36,7 +36,7 @@
   border-radius: 50%; background: var(--red);
   transform: scale(0); transition: transform .4s var(--spring);
 }
-.filter-btn:nth-child(2)::before{ background: var(--green); }
+.filter-btn:nth-child(2)::before{ background: var(--red); }
 .filter-btn:nth-child(3)::before{ background: var(--blue); }
 .filter-btn[aria-pressed="true"]{ color: var(--ink); font-weight: 600; }
 .filter-btn[aria-pressed="true"]::before, .filter-btn:hover::before{ transform: scale(1); }

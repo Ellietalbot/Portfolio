@@ -41,7 +41,7 @@
 @keyframes arch-in{ from{ clip-path: inset(100% 0 0 0 round 999px 999px 24px 24px); } to{ clip-path: inset(0 0 0 0 round 999px 999px 24px 24px); } }
 .portrait-dot{
   position: absolute; right: -22px; top: 58%;
-  width: 54px; height: 54px; border-radius: 50%; background: var(--yellow);
+  width: 54px; height: 54px; border-radius: 50%; background: var(--pink);
 }
 .js .portrait-dot{ animation: pop 1s var(--spring) 1.2s both; }
 @keyframes pop{ from{ transform: scale(0); } }
@@ -63,7 +63,7 @@
 .timeline::after{
   /* --y1..--y4 are set by about.js to each moment's position, so every
      stretch of line matches the dot it leads to */
-  background: linear-gradient(var(--yellow) 0 var(--y1, 20%), var(--green) 0 var(--y2, 42%), var(--pink) 0 var(--y3, 64%), var(--blue) 0 var(--y4, 86%), var(--red) 0);
+  background: linear-gradient(var(--pink) 0 var(--y1, 20%), var(--red) 0 var(--y2, 42%), var(--pink) 0 var(--y3, 64%), var(--blue) 0 var(--y4, 86%), var(--red) 0);
   clip-path: inset(0 0 calc((1 - var(--draw, 1)) * 100%) 0 round 4px);
 }
 .moment{

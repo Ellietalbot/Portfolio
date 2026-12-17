@@ -205,7 +205,7 @@
 /* ---------------- REFLECTION ---------------- */
 .prose{ max-width: var(--col); display: grid; gap: 22px; font-size: 18px; }
 .prose > p{ color: var(--ink-soft); }
-.pull{ font-size: clamp(22px, 2.4vw, 30px) !important; line-height: 1.4; color: var(--ink) !important; border-left: 3px solid var(--mint); padding-left: 24px; margin: 12px 0; }
+.pull{ font-size: clamp(22px, 2.4vw, 30px) !important; line-height: 1.4; color: var(--ink) !important; border-left: 3px solid var(--blue); padding-left: 24px; margin: 12px 0; }
 .tools{ margin-top: 20px; border-top: 1px solid var(--hair); padding-top: 22px; }
 .tools h3{ color: var(--ink-soft); margin-bottom: 14px; }
 .tools ul{ list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
@@ -359,7 +359,7 @@
 .mood-line path{ fill: none; stroke: var(--ink); stroke-width: 2; stroke-dasharray: 1; stroke-dashoffset: 1; }
 .journey.instant .mood-line path, .journey.instant .mood-dot{ transition: none !important; }
 .journey.drawn .mood-line path{ stroke-dashoffset: 0; transition: stroke-dashoffset 1.6s var(--ease); }
-.mood-dot{ position: absolute; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; background: var(--green); transform: scale(0); transition: transform .6s var(--spring); }
+.mood-dot{ position: absolute; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; background: var(--red); transform: scale(0); transition: transform .6s var(--spring); }
 .mood-dot.low{ background: var(--red); width: 24px; height: 24px; margin: -12px 0 0 -12px; }
 .journey.drawn .mood-dot{ transform: scale(1); }
 .stages{ list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }

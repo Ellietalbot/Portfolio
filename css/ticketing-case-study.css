@@ -687,7 +687,7 @@
   left: 40px;
   width: 74px;
   height: 26px;
-  background: rgba(250,140,5,0.28);
+  background: rgba(205,91,67,0.28);
   border: 1px solid rgba(255,255,255,0.5);
   transform: rotate(-4deg);
   box-shadow: 0 3px 6px rgba(0,0,0,0.08);
@@ -697,7 +697,7 @@
 #research .cs-figure:nth-of-type(2)::before{
   left: auto;
   right: 44px;
-  background: rgba(250,140,5,0.28);
+  background: rgba(205,91,67,0.28);
 }
 #research .cs-figure figcaption{
   color: var(--ink-soft);

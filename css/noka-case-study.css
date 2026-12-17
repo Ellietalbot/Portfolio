@@ -15,8 +15,8 @@
   inset: 0;
   z-index: 0;
   background:
-    radial-gradient(60% 50% at 85% 20%, rgba(250,140,5,0.22), rgba(250,140,5,0) 70%),
-    radial-gradient(50% 45% at 10% 90%, rgba(80,120,90,0.35), rgba(80,120,90,0) 70%),
+    radial-gradient(60% 50% at 85% 20%, rgba(205,91,67,0.22), rgba(205,91,67,0) 70%),
+    radial-gradient(50% 45% at 10% 90%, rgba(70,118,179,0.35), rgba(70,118,179,0) 70%),
     linear-gradient(180deg, #151815 0%, #0c0e0c 100%);
 }
 .nk-meta-row{ grid-template-columns: repeat(4, 1fr); }
@@ -120,8 +120,8 @@
   border-color: rgba(26,26,26,0.2);
 }
 .nk-assume-after{
-  box-shadow: 0 16px 34px rgba(250,140,5,0.14);
-  border-color: rgba(250,140,5,0.35);
+  box-shadow: 0 16px 34px rgba(205,91,67,0.14);
+  border-color: rgba(205,91,67,0.35);
 }
 .nk-assume-tag{
   display: block;
@@ -367,7 +367,7 @@
 }
 .nk-stage--low{
   background: var(--orange-tint);
-  border-color: rgba(250,140,5,0.35);
+  border-color: rgba(205,91,67,0.35);
 }
 .nk-mood{
   display: block;
@@ -404,7 +404,7 @@
   padding: 24px 26px;
   border-radius: 20px;
   background: var(--orange-mist);
-  border: 1px solid rgba(250,140,5,0.2);
+  border: 1px solid rgba(205,91,67,0.2);
 }
 .nk-opps .cs-subsection-title{ margin-top: 0; }
 .nk-opps ul{
@@ -648,15 +648,15 @@
 /* ---------------- COPY REVIEW MODE (on by default, see REVIEW_COPY in the page script) ----------------
    Temporary: colors text by source so it can be rewritten. Safe to delete
    this block and the src-* classes once the copy is final. */
-.review-copy .src-deck{ background: rgba(52,199,89,.28) !important; box-shadow: 0 0 0 4px rgba(52,199,89,.28); border-radius: 4px; }
-.review-copy .src-reworded{ background: rgba(255,204,0,.38) !important; box-shadow: 0 0 0 4px rgba(255,204,0,.38); border-radius: 4px; }
-.review-copy .src-claude{ background: rgba(255,45,85,.22) !important; box-shadow: 0 0 0 4px rgba(255,45,85,.22); border-radius: 4px; }
+.review-copy .src-deck{ background: rgba(70,118,179,.28) !important; box-shadow: 0 0 0 4px rgba(70,118,179,.28); border-radius: 4px; }
+.review-copy .src-reworded{ background: rgba(226,158,195,.38) !important; box-shadow: 0 0 0 4px rgba(226,158,195,.38); border-radius: 4px; }
+.review-copy .src-claude{ background: rgba(205,91,67,.22) !important; box-shadow: 0 0 0 4px rgba(205,91,67,.22); border-radius: 4px; }
 .review-copy .cs-hero .src-deck,
 .review-copy .cs-hero .src-reworded,
 .review-copy .cs-hero .src-claude{ outline: 2px dashed currentColor; outline-offset: 6px; }
-.review-copy .nk-hero .src-deck{ background: rgba(52,199,89,.45) !important; }
-.review-copy .nk-hero .src-reworded{ background: rgba(255,204,0,.45) !important; color:#fff; }
-.review-copy .nk-hero .src-claude{ background: rgba(255,45,85,.45) !important; }
+.review-copy .nk-hero .src-deck{ background: rgba(70,118,179,.45) !important; }
+.review-copy .nk-hero .src-reworded{ background: rgba(226,158,195,.45) !important; color:#fff; }
+.review-copy .nk-hero .src-claude{ background: rgba(205,91,67,.45) !important; }
 .src-legend{
   position: fixed; right: 20px; bottom: 20px; z-index: 999;
   display: flex; flex-direction: column; gap: 8px;
@@ -667,14 +667,14 @@
 .src-legend strong{ font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: #6b6b6b; }
 .src-legend span{ display: flex; align-items: center; gap: 10px; }
 .src-legend .sw{ width: 16px; height: 16px; border-radius: 4px; }
-.sw-deck{ background: rgba(52,199,89,.5); }
-.sw-reworded{ background: rgba(255,204,0,.65); }
-.sw-claude{ background: rgba(255,45,85,.45); }
+.sw-deck{ background: rgba(70,118,179,.5); }
+.sw-reworded{ background: rgba(226,158,195,.65); }
+.sw-claude{ background: rgba(205,91,67,.45); }
 .src-toggle{
   margin-top: 6px; padding: 8px 12px; border-radius: 10px; border: 1px solid rgba(0,0,0,.15);
   background: #1a1a1a; color: #fff; font: 600 13px Inter, sans-serif; cursor: pointer;
 }
-.src-toggle:hover{ background: #FA8C05; border-color: #FA8C05; }
+.src-toggle:hover{ background: #CD5B43; border-color: #CD5B43; }
 
 /* ---------------- PERSONAS ON WHITE ---------------- */
 #personas.cs-alt{ background: #FFFFFF; }
