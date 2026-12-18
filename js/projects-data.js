@@ -1,6 +1,7 @@
 // One list of projects, shared by the homepage and the Work page.
 // To publish a "coming soon" project: give it an `href` and set
-// `status: 'live'`. `color` picks its palette dot (red, pink or blue). Covers are 1600 x 1100 images in images/cover-*.jpg.
+// `status: 'live'`. `color` picks its palette dot (red, pink or blue).
+// `stats` (optional): [number, label] pairs shown on the homepage card. Covers are 1600 x 1100 images in images/cover-*.jpg.
 window.PROJECTS = [
   {
     id: 'ticketing',
@@ -13,7 +14,8 @@ window.PROJECTS = [
     href: 'ticketing-case-study.html',
     image: 'images/cover-ticketing.jpg',
     color: 'red',
-    featured: true
+    featured: true,
+    stats: [['86', 'participants'], ['11', 'rounds of research'], ['4', 'methods'], ['4', 'data-backed fixes']]
   },
   {
     id: 'noka',
@@ -51,7 +53,8 @@ window.PROJECTS = [
     href: 'safewalk-case-study.html',
     image: 'images/cover-safewalk-widget.jpg',
     color: 'red',
-    featured: true
+    featured: true,
+    stats: [['5', 'rounds of research'], ['4', 'methods']]
   },
   {
     id: 'design-system',

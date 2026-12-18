@@ -376,6 +376,7 @@
           <h3 class="wide wide-m feature-title" data-reveal style="--d:1"><span class="dot" style="--c:var(--${p.color})" aria-hidden="true"></span><span ${live ? `style="view-transition-name:title-${p.id}"` : ''}>${p.title}</span></h3>
           <p class="feature-desc" data-reveal style="--d:2">${p.desc}</p>
           ${p.role ? `<p class="feature-meta" data-reveal style="--d:3">${p.role}${live && p.when ? ` &middot; ${p.when}` : ''}</p>` : ''}
+          ${p.stats ? `<ul class="feature-stats" data-reveal style="--d:3">${p.stats.map(([n, l]) => `<li><b>${n}</b> ${l}</li>`).join('')}</ul>` : ''}
           <p data-reveal style="--d:4">${live
             ? `<a class="link" href="${p.href}">View case study <span aria-hidden="true">&rarr;</span><span class="sr-only">: ${p.title}</span></a>`
             : '<span class="feature-soon">Case study coming soon</span>'}</p>

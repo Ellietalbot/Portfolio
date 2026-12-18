@@ -7,7 +7,7 @@
   position: relative;
   min-height: calc(90svh - 76px);
   display: grid; place-items: center;
-  padding: 48px var(--gutter) 150px;  /* clear the scroll cue below */
+  padding: 48px var(--gutter) 96px;
   overflow: visible;   /* lets the knot spill down (the canvas is page-wide, so no sideways scroll) */
 }
 /* the knot: thin lines behind the text that untangle and become the
@@ -51,6 +51,22 @@
 }
 @media (prefers-reduced-motion: reduce){
   .js .scribble path{ stroke-dashoffset: 0; transition: none; }
+}
+
+/* the value statement and the two ways in, which arrive with the sentence
+   once the name has settled */
+.hero-value{
+  margin: 0; max-width: 50ch; padding: 0 var(--gutter);
+  font-size: clamp(16px, 1.35vw, 19px); line-height: 1.55; color: var(--ink-soft);
+}
+.hero-ctas{ display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 14px 30px; margin-top: 4px; }
+.js .hero .hero-value, .js .hero .hero-ctas{ opacity: 0; transform: translateY(8px); }
+.js .hero.settled .hero-value, .js .hero.settled .hero-ctas{
+  opacity: 1; transform: none; transition: opacity .8s ease 1.1s, transform .8s var(--ease) 1.1s;
+}
+.js .hero.settled .hero-ctas{ transition-delay: 1.35s; }
+@media (prefers-reduced-motion: reduce){
+  .js .hero .hero-value, .js .hero .hero-ctas{ opacity: 1; transform: none; transition: none; }
 }
 
 .scroll-cue{
@@ -112,6 +128,10 @@ a.feature-media:hover img{ transform: scale(1.04); }
   .feature{ grid-template-columns: 1fr; }
   .feature:nth-child(even) .feature-media{ order: 0; }
 }
+/* research numbers on a case-study card */
+.feature-stats{ list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 28px; font-size: 14.5px; color: var(--ink-soft); }
+.feature-stats b{ font-family: var(--display); font-stretch: 125%; font-weight: 700; font-size: 1.5em; color: var(--ink); margin-right: 4px; }
+.feature:first-child .feature-stats{ grid-column: 1 / -1; grid-row: 4; padding-top: 18px; border-top: 1px solid var(--hair); width: 100%; gap: 10px 48px; }
 .work-more{ margin-top: clamp(64px, 8vw, 110px); text-align: center; }
 
 /* ---------------- SCENE 4 · VENN ---------------- */
