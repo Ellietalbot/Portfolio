@@ -1,11 +1,8 @@
-// Work page: renders the cards from projects-data.js and filters them by
-// status. Filter changes glide with the View Transitions API where
-// supported.
+// Work page: renders the cards from projects-data.js, in the order they
+// are listed there (finished case studies first, work in progress last).
 (function(){
   const projects = window.PROJECTS || [];
   const cards = document.getElementById('cards');
-  const status = document.getElementById('filterStatus');
-  const buttons = Array.from(document.querySelectorAll('.filter-btn'));
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   projects.forEach((p, i) => {
@@ -19,9 +16,10 @@
     li.innerHTML = `
       <${tag} class="card-link" ${live ? `href="${p.href}"` : ''}>
         <div class="card-media" data-iris style="--ix:${i % 2 ? '100%' : '0%'};--iy:100%"><img src="${p.image}" alt="${live ? '' : p.title + ' cover'}" loading="lazy"></div>
-        <p class="tracked card-top" data-reveal><span>${String(i + 1).padStart(2, '0')}</span><span>${live ? (p.when || '') : 'In progress'}</span></p>
-        <h2 class="wide wide-m card-title" data-reveal style="--d:1"><span class="dot" style="--c:var(--${p.color})" aria-hidden="true"></span><span ${live ? `style="view-transition-name:title-${p.id}"` : ''}>${p.title}</span></h2>
+        <p class="tracked card-top" data-reveal><span>${live ? (p.when || '') : 'In progress'}</span></p>
+        <h2 class="wide wide-m card-title" data-reveal style="--d:1"><span ${live ? `style="view-transition-name:title-${p.id}"` : ''}>${p.title}</span></h2>
         <p class="card-desc" data-reveal style="--d:2">${p.desc}</p>
+        ${p.shows ? `<p class="card-shows" data-reveal style="--d:2"><span class="sr-only">Shows: </span>${p.shows}</p>` : ''}
         <p data-reveal style="--d:3">${live ? '<span class="card-cta">View case study <span aria-hidden="true">&rarr;</span></span>' : '<span class="card-soon">Case study coming soon</span>'}</p>
       </${tag}>`;
     cards.appendChild(li);
@@ -84,19 +82,4 @@
     }
   }
 
-  const count = (f) => f === 'all' ? projects.length : projects.filter(p => p.status === f).length;
-  buttons.forEach(b => b.querySelector('.count').textContent = count(b.dataset.filter));
-
-  function apply(filter){
-    cards.querySelectorAll('.card').forEach(c => { c.hidden = !(filter === 'all' || c.dataset.status === filter); });
-    pebbles.forEach((el, i) => el.classList.toggle('is-out', !(filter === 'all' || projects[i].status === filter)));
-    buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.filter === filter)));
-    const n = count(filter);
-    status.textContent = `Showing ${n} project${n === 1 ? '' : 's'}`;
-  }
-  buttons.forEach(b => b.addEventListener('click', () => {
-    const f = b.dataset.filter;
-    if (document.startViewTransition && !reduce) document.startViewTransition(() => apply(f));
-    else apply(f);
-  }));
 })();

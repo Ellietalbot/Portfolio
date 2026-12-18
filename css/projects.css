@@ -63,6 +63,8 @@ a.card-link:focus-visible{ outline-offset: 8px; border-radius: 20px; }
 .card-title .dot{ width: 16px; height: 16px; transition: transform .6s var(--spring); }
 a.card-link:hover .card-title .dot{ transform: scale(1.5); }
 .card-desc{ color: var(--ink-soft); max-width: 46ch; margin-top: -8px; }
+.card-shows{ font-size: 14.5px; color: var(--ink-soft); display: flex; align-items: baseline; gap: 10px; margin-top: -6px; }
+.card-shows::before{ content: ""; width: 18px; border-top: 1.5px solid currentColor; flex-shrink: 0; transform: translateY(-4px); }
 .card-cta{ font-weight: 600; display: inline-flex; align-items: center; gap: 10px; }
 .card-cta span{ transition: transform .4s var(--ease); }
 a.card-link:hover .card-cta span{ transform: translateX(6px); }

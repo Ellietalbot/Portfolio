@@ -185,7 +185,7 @@ button{ font: inherit; color: inherit; }
   transform: scale(0); transition: transform .35s var(--spring);
 }
 .nav-links li:nth-child(2) a::before{ background: var(--blue); }
-.nav-links li:nth-child(3) a::before{ background: var(--red); }
+.nav-links li:nth-child(3) a::before{ background: var(--pink); }
 .nav-links a:hover::before, .nav-links a[aria-current="page"]::before{ transform: scale(1); }
 
 .nav-toggle{

@@ -1,10 +1,12 @@
 // One list of projects, shared by the homepage and the Work page.
 // To publish a "coming soon" project: give it an `href` and set
 // `status: 'live'`. `color` picks its palette dot (red, pink or blue).
+// `shows` (optional): the skills the project proves, shown on the Work page.
 // `stats` (optional): [number, label] pairs shown on the homepage card. Covers are 1600 x 1100 images in images/cover-*.jpg.
 window.PROJECTS = [
   {
     id: 'ticketing',
+    shows: 'UX research · information architecture · stakeholder buy-in',
     title: 'BYUI Ticketing',
     desc: "UX research case study rethinking BYU-Idaho's ticket buying experience, from login to checkout.",
     role: 'Lead UX Researcher',
@@ -19,6 +21,7 @@ window.PROJECTS = [
   },
   {
     id: 'noka',
+    shows: 'Interface design · prototyping · usability testing',
     title: 'Noka Camping Supply',
     desc: 'A camping gear app and website for experienced adventurers, designed to help people find quality gear they trust, fast.',
     role: 'Lead UX Designer & Researcher',
@@ -31,19 +34,8 @@ window.PROJECTS = [
     featured: true
   },
   {
-    id: 'registration',
-    title: 'Registration Redesign',
-    desc: 'Rethinking the registration process, from visual web designs to a coordinated communications strategy.',
-    role: 'Lead Student UX Designer & Researcher',
-    kind: 'Web & mobile · UX design',
-    when: 'In progress',
-    status: 'soon',
-    image: 'images/cover-registration.jpg',
-    color: 'blue',
-    featured: true
-  },
-  {
     id: 'safewalk',
+    shows: 'Interaction design · research · building with developers',
     title: 'SafeWalk',
     desc: 'A myBYUI widget that lets students share their walk with Campus Security, so someone makes sure they get home.',
     role: 'Lead Student UX Designer & Researcher',
@@ -52,12 +44,13 @@ window.PROJECTS = [
     status: 'live',
     href: 'safewalk-case-study.html',
     image: 'images/cover-safewalk-widget.jpg',
-    color: 'red',
+    color: 'blue',
     featured: true,
     stats: [['5', 'rounds of research'], ['4', 'methods']]
   },
   {
     id: 'design-system',
+    shows: 'Design systems · Figma components · developer handoff',
     title: 'BYUI Design System',
     desc: 'Tokens, components, and page patterns for the university web.',
     role: 'UX Designer',
@@ -66,7 +59,19 @@ window.PROJECTS = [
     status: 'live',
     href: 'design-system-case-study.html',
     image: 'images/cover-design-system.jpg',
-    color: 'pink'
+    color: 'red'
+  },
+  {
+    id: 'registration',
+    title: 'Registration Redesign',
+    desc: 'Rethinking the registration process, from visual web designs to a coordinated communications strategy.',
+    role: 'Lead Student UX Designer & Researcher',
+    kind: 'Web & mobile · UX design',
+    when: 'In progress',
+    status: 'soon',
+    image: 'images/cover-registration.jpg',
+    color: 'pink',
+    featured: true
   },
   {
     id: 'health',
